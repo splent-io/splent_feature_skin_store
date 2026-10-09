@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_skin_store"
-version = "0.1.1"
+version = "0.1.2"
 readme = "README.md"
 requires-python = ">=3.13"
 
@@ -25,21 +25,23 @@ cli_version = "1.14.0"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
 # Do not edit manually — re-run `splent feature:contract --write` to refresh.
-# Preserved across refreshes: description, category, tags, env, and
-# requires.features_manual (dependencies invisible to static analysis).
+# Preserved across refreshes: description, category, tags, env,
+# requires.features_manual (dependencies invisible to static analysis)
+# and provides.routes_manual (routes built from configuration at
+# registration time, which have no literal path to find in source).
 [tool.splent.contract]
 description = "splent.io storefront look for the marketplace (design tokens + skin.css)"
 archetype = "config"
 
 [tool.splent.contract.provides]
 routes     = []
-blueprints = []
+blueprints = ["skin_store_bp"]
 models     = []
 commands   = []
 hooks      = ["layout.nav"]
 services   = []
 signals    = []
-translations = []
+translations = ["es"]
 docker     = []
 
 [tool.splent.contract.requires]
@@ -52,4 +54,4 @@ services  = []
 templates = []
 models    = []
 hooks     = ["layout.nav"]
-routes    = false
+routes    = true
