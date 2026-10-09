@@ -44,7 +44,8 @@ def init_feature(app):
     # The CMS admin toolbar (admin feature, layout.body_start hook) does not
     # belong in a public storefront: suppress it through the framework's
     # hook-override seam (skin_store.css also hides #sp-adminbar as a belt).
-    # The header keeps a minimal Log in / Log out control instead (hooks.py).
+    # The header keeps one account entry instead (hooks.py), which takes
+    # over the slot auth fills with its own Log in / Log out link.
     # SOFT dependency: the admin feature is looked up by module name (like a
     # service_proxy lookup, never a static import), so products without it
     # simply have nothing to remove.
@@ -57,6 +58,10 @@ def init_feature(app):
         remove_template_hook("layout.body_start", admin_hooks.admin_bar)
     except Exception:
         pass
+
+    from splent_io.splent_feature_skin_store.hooks import take_over_auth_header_entry
+
+    take_over_auth_header_entry()
 
 
 def inject_context_vars(app):

@@ -1,36 +1,139 @@
 """Storefront header hooks.
 
-The store skin hides the CMS admin toolbar (see skin_store.css) and instead
-renders a single minimal auth control at the right end of the public header,
-through the ``layout.nav`` hook that ``public_base.html`` already exposes:
-"Log in" for anonymous visitors, "Log out" for authenticated users.
+The store skin hides the CMS admin toolbar (see skin_store.css), so the
+public header is the only place a signed-in reader finds their account. It
+renders ONE entry at the far right of the header (``layout.nav.end``, past
+the language switcher):
 
-SOFT dependency on the auth feature: in a product without auth (no
+* "Log in" for anonymous visitors;
+* an "Account" menu for signed-in readers, composed from what the product
+  installs: My account, the API tokens page, the admin panel for a role
+  that may open it, and Log out. A link appears only when its endpoint
+  exists, so a product without apikeys or admin simply has fewer entries.
+
+auth fills the same slot with its own Log in / Log out link. The store's
+entry takes that slot over (:func:`take_over_auth_header_entry`) instead of
+sitting next to it, and honours auth's "Log in link in the header" setting
+(``AUTH_NAV_LOGIN``, or the Access panel), so there is never a second way in
+and switching it off in the panel hides the entry on the store too.
+
+SOFT dependency on every feature named here: in a product without auth (no
 ``auth.login``/``auth.logout`` endpoints or no ``flask_login``) the hook
 renders nothing instead of breaking the page.
 """
 
-from flask_babel import gettext as _
+import importlib
+import sys
 
-from splent_framework.hooks.template_hooks import register_template_hook
+from flask_babel import gettext as _
+from markupsafe import Markup, escape
+
+from splent_framework.hooks.template_hooks import (
+    register_template_hook,
+    remove_template_hook,
+)
+from splent_framework.settings.settings_schema import get_config
+
+# The roles that may open the admin dashboard when the admin feature does
+# not say (an older admin without PANEL_ROLES): the strictest reading.
+_DEFAULT_PANEL_ROLES = ("admin",)
+
+_CARET = (
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" '
+    'stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+    'stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
+)
+
+
+def _panel_roles():
+    """The roles the admin feature lets into its dashboard.
+
+    Read from the admin feature's own PANEL_ROLES rather than copied here,
+    so the link follows the gate. The routes module is already imported
+    whenever its endpoints exist, so this never imports anything.
+    """
+    routes = sys.modules.get("splent_io.splent_feature_admin.routes")
+    roles = getattr(routes, "PANEL_ROLES", None)
+    return tuple(roles) if roles else _DEFAULT_PANEL_ROLES
+
+
+def _account_links(user, endpoints):
+    """(endpoint, label) of every account link this product can offer."""
+    links = []
+    if "auth.my_account" in endpoints:
+        links.append(("auth.my_account", _("My account")))
+    if "apikeys.index" in endpoints:
+        links.append(("apikeys.index", _("API tokens")))
+    if (
+        "admin.dashboard" in endpoints
+        and getattr(user, "active", False)
+        and getattr(user, "role", None) in _panel_roles()
+    ):
+        links.append(("admin.dashboard", _("Admin panel")))
+    return links
+
+
+def _menu_item(endpoint, label, current):
+    from flask import url_for
+
+    mark = ' class="is-current" aria-current="page"' if endpoint == current else ""
+    return f'<li><a href="{url_for(endpoint)}"{mark}>{escape(label)}</a></li>'
 
 
 def store_auth_link():
     try:
-        from flask import url_for
+        from flask import current_app, request, url_for
         from flask_login import current_user
 
-        if current_user and getattr(current_user, "is_authenticated", False):
-            return (
-                f'<a class="store-auth-link" href="{url_for("auth.logout")}">'
-                f"{_('Log out')}</a>"
+        if not get_config("auth").get("nav_login", True):
+            return ""
+
+        if not (current_user and getattr(current_user, "is_authenticated", False)):
+            return Markup(
+                f'<a class="store-auth-link" href="{url_for("auth.login")}">'
+                f"{escape(_('Log in'))}</a>"
             )
-        return (
-            f'<a class="store-auth-link" href="{url_for("auth.login")}">'
-            f"{_('Log in')}</a>"
+
+        logout_url = url_for("auth.logout")
+        links = _account_links(current_user, current_app.view_functions)
+        if not links:
+            return Markup(
+                f'<a class="store-auth-link" href="{logout_url}">'
+                f"{escape(_('Log out'))}</a>"
+            )
+
+        current = request.endpoint
+        email = getattr(current_user, "email", None)
+        who = f'<li class="store-account__who">{escape(email)}</li>' if email else ""
+        items = "".join(_menu_item(ep, label, current) for ep, label in links)
+        active = " is-active" if current in {ep for ep, _label in links} else ""
+        return Markup(
+            f'<div class="site-nav__group store-account{active}">'
+            f'<a class="store-account__link" href="{url_for(links[0][0])}">'
+            f"{escape(_('Account'))}</a>"
+            '<button class="site-nav__caret" type="button" aria-haspopup="true" '
+            f'aria-expanded="false" aria-label="{escape(_("Account menu"))}">'
+            f"{_CARET}</button>"
+            f'<ul class="site-nav__menu store-account__menu">{who}{items}'
+            f'<li class="store-account__out"><a href="{logout_url}">'
+            f"{escape(_('Log out'))}</a></li></ul></div>"
         )
     except Exception:
         return ""
 
 
-register_template_hook("layout.nav", store_auth_link)
+def take_over_auth_header_entry():
+    """Remove auth's own header link, which this entry replaces.
+
+    Looked up by module name, like a service_proxy lookup and never a static
+    import, so a product without auth (or with an auth that has no header
+    link) simply has nothing to remove.
+    """
+    try:
+        auth_hooks = importlib.import_module("splent_io.splent_feature_auth.hooks")
+        remove_template_hook("layout.nav.end", auth_hooks.public_nav_account)
+    except Exception:
+        pass
+
+
+register_template_hook("layout.nav.end", store_auth_link)

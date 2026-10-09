@@ -9,7 +9,18 @@ public header.
 
 import re
 
+import pytest
+
 from splent_io.splent_feature_skin_store import STORE_TOKENS
+
+
+@pytest.fixture(autouse=True)
+def _header_entry_on(test_client, monkeypatch):
+    """The header entry follows auth's AUTH_NAV_LOGIN, and the environment
+    the suite runs in may have it off (a product that hid auth's link before
+    the store's entry honoured the setting). These tests pin the default,
+    and the one about the setting turns it off itself."""
+    monkeypatch.setitem(test_client.application.config, "AUTH_NAV_LOGIN", True)
 
 
 def _skin_css(test_client):
@@ -63,3 +74,81 @@ def test_header_shows_log_out_for_authenticated_users(test_client, monkeypatch):
     # The CMS admin toolbar is suppressed for authenticated users too:
     # init_feature removes the layout.body_start hook of the admin feature.
     assert "sp-adminbar" not in html
+
+
+# ── One account entry in the header ──────────────────────────────────────
+
+
+def _home(test_client):
+    return test_client.get("/", follow_redirects=True).data.decode("utf-8")
+
+
+def test_the_header_has_one_way_in_never_two(test_client):
+    """auth draws its own Log in link at the far right of the public header;
+    the store's entry takes that slot over instead of sitting beside it."""
+    html = _home(test_client)
+    assert html.count(">Log in</a>") == 1
+    assert "site-nav__account" not in html
+
+
+def test_the_access_setting_hides_the_entry(test_client, monkeypatch):
+    """Settings > Access > 'Log in link in the header' (AUTH_NAV_LOGIN) has
+    a visible effect on the store."""
+    monkeypatch.setitem(test_client.application.config, "AUTH_NAV_LOGIN", False)
+    html = _home(test_client)
+    assert 'class="store-auth-link"' not in html
+    assert ">Log in</a>" not in html
+
+
+def test_a_signed_in_reader_gets_an_account_menu(test_client, monkeypatch):
+    import flask_login.utils as flask_login_utils
+
+    class _User:
+        is_authenticated = True
+        is_active = True
+        active = True
+        role = "user"
+        email = "reader@example.com"
+
+    monkeypatch.setattr(flask_login_utils, "_get_user", lambda: _User())
+    html = _home(test_client)
+    views = test_client.application.view_functions
+    assert 'class="site-nav__group store-account' in html
+    assert "reader@example.com" in html
+    if "auth.my_account" in views:
+        assert ">My account</a>" in html
+    if "apikeys.index" in views:
+        assert ">API tokens</a>" in html
+    # A plain user is not let into the panel, so it is not offered.
+    assert ">Admin panel</a>" not in html
+    assert html.count(">Log out</a>") == 1
+
+
+def test_log_in_renders_in_the_store_shell(test_client, monkeypatch):
+    """With AUTH_LOGIN_LAYOUT=public_base.html the sign-in page has the
+    store's header and footer, not the admin sidebar."""
+    monkeypatch.setitem(
+        test_client.application.config, "AUTH_LOGIN_LAYOUT", "public_base.html"
+    )
+    html = test_client.get("/login").data.decode("utf-8")
+    assert 'class="cms-public"' in html
+    assert 'class="form-page"' in html
+    assert "sidebar-header" not in html
+
+
+def test_an_administrator_also_reaches_the_panel(test_client, monkeypatch):
+    """The admin panel is offered to a role the admin feature lets in."""
+    import flask_login.utils as flask_login_utils
+
+    class _Admin:
+        is_authenticated = True
+        is_active = True
+        active = True
+        role = "admin"
+        email = "admin@example.com"
+
+    monkeypatch.setattr(flask_login_utils, "_get_user", lambda: _Admin())
+    html = _home(test_client)
+    if "admin.dashboard" in test_client.application.view_functions:
+        assert ">Admin panel</a>" in html
+    assert html.count(">Log out</a>") == 1

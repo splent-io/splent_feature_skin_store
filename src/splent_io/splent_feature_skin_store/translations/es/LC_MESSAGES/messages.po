@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-30 12:00+0000\n"
+"POT-Creation-Date: 2026-10-09 16:02+0200\n"
 "PO-Revision-Date: 2026-07-30 12:00+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -18,11 +18,32 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/splent_io/splent_feature_skin_store/hooks.py:26
+#: src/splent_io/splent_feature_skin_store/hooks.py:64
+msgid "My account"
+msgstr "Mi cuenta"
+
+#: src/splent_io/splent_feature_skin_store/hooks.py:66
+msgid "API tokens"
+msgstr "Tokens de API"
+
+#: src/splent_io/splent_feature_skin_store/hooks.py:72
+msgid "Admin panel"
+msgstr "Panel de administración"
+
+#: src/splent_io/splent_feature_skin_store/hooks.py:94
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+#: src/splent_io/splent_feature_skin_store/hooks.py:102
+#: src/splent_io/splent_feature_skin_store/hooks.py:119
 msgid "Log out"
 msgstr "Cerrar sesión"
 
-#: src/splent_io/splent_feature_skin_store/hooks.py:30
-msgid "Log in"
-msgstr "Iniciar sesión"
+#: src/splent_io/splent_feature_skin_store/hooks.py:113
+msgid "Account"
+msgstr "Cuenta"
+
+#: src/splent_io/splent_feature_skin_store/hooks.py:115
+msgid "Account menu"
+msgstr "Menú de la cuenta"
 

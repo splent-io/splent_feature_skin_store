@@ -7,6 +7,8 @@
    Palette refs: ink-900 #0a0f1a · ink-800 #0f1623 · ink-700 #151d2c
                  brand-500 #1a73b2 · brand-600 #105b99 · brand-50 #eaf3fb
                  brand-100 #cfe3f3 · amber-450 #fece3e · amber-550 #e9b71f
+   Muted text is #5b6880 (5.0:1 even on the pale brand-50 of a selected
+   card) and amber text is #8a6a00, so every line of text meets WCAG AA.
    ══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Utilities ──────────────────────────────────────────────────────────── */
@@ -23,7 +25,7 @@
 .cms-public .site-footer__tagline { color: #8b98b3; }
 .cms-public .site-social a { color: #c6d0e2; }
 .cms-public .site-social a:hover { color: #fece3e; }
-.cms-public .site-footer__legal { color: #61708a; }
+.cms-public .site-footer__legal { color: #8b98b3; }
 .cms-public .site-footer__madewith a { color: #62a3d4; }
 
 /* ── Buttons ────────────────────────────────────────────────────────────── */
@@ -81,7 +83,7 @@
     color: #0a0f1a;
     padding: .65rem .9rem;
 }
-.store-search__input::placeholder { color: #8a97ad; }
+.store-search__input::placeholder { color: #5b6880; }
 .store-search__btn {
     display: inline-flex;
     align-items: center;
@@ -129,7 +131,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .08em;
-    color: #8a97ad;
+    color: #5b6880;
     margin-right: .25rem;
 }
 .store-chip {
@@ -218,7 +220,7 @@
     display: flex;
     align-items: center;
     gap: .9rem;
-    color: #8a97ad;
+    color: #5b6880;
     font-size: .8rem;
     border-top: 1px solid #eef2f8;
     padding-top: .6rem;
@@ -287,7 +289,7 @@
 /* ══════════════════════════════════════════════════════════════════════════
    FEATURE DETAIL — app-listing layout
    ══════════════════════════════════════════════════════════════════════════ */
-.store-crumbs { padding: 1.1rem 0 0; font-size: .88rem; color: #8a97ad; }
+.store-crumbs { padding: 1.1rem 0 0; font-size: .88rem; color: #5b6880; }
 .store-crumbs a { color: #61708a; font-weight: 500; }
 .store-crumbs a:hover { color: #1a73b2; }
 .store-crumbs .store-icon { width: .85rem; height: .85rem; }
@@ -366,6 +368,9 @@
     border: 1px solid #e3e9f1;
     border-radius: 6px;
     padding: .12rem .45rem;
+    /* Only an identifier longer than the whole line breaks, and only there:
+       the chip moves to its own line first (flex-wrap in .store-chipset and
+       .store-contract-row__values). */
     overflow-wrap: anywhere;
 }
 
@@ -394,6 +399,15 @@
     border-radius: 12px;
     padding: 1.1rem 1.15rem 1.25rem;
     box-shadow: 0 6px 20px rgba(10, 15, 26, .05);
+    position: relative;
+}
+/* The Copy button sits in the title row rather than beside the command, so
+   the command gets the whole width of the narrow side column and the
+   package name fits on one line. */
+.store-install .store-copy {
+    position: absolute;
+    top: .8rem;
+    right: .85rem;
 }
 .store-install__title {
     display: flex;
@@ -432,20 +446,54 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: .84rem;
     line-height: 1.6;
+    /* Commands wrap at their spaces. A word only breaks when it is longer
+       than the whole line (a very long package name on a phone), never in
+       the middle of 'feature:create' because the line happened to end. */
     white-space: pre-wrap;
-    word-break: break-all;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    min-width: 0;
     overflow: visible;
 }
-/* Multi-command recipes: one whole line per command; long lines scroll
-   horizontally instead of wrapping mid-word. */
-.store-terminal--lines {
-    overflow-x: auto;
-    scrollbar-width: thin;
-}
+/* Multi-command recipes (the configurator's build commands): one command
+   per line, wrapped inside the column instead of scrolled, so the feature
+   name is always in sight. A wrapped line hangs under its command where the
+   browser supports it, so it never reads as a new command. */
 .store-terminal--lines code,
 .store-terminal--lines pre {
-    white-space: pre;
+    white-space: pre-wrap;
     word-break: normal;
+    font-size: .8rem;
+}
+@supports (text-indent: 1em hanging each-line) {
+    .store-terminal--lines code,
+    .store-terminal--lines pre {
+        text-indent: 2ch hanging each-line;
+    }
+}
+/* Structured commands: a page that renders each command as .store-cmd and
+   each argument as .store-cmd__arg keeps every argument whole ('--pinned',
+   'splent-io/splent_feature_auth'), since plain text also breaks at its
+   hyphens. The indent hangs in every browser. */
+.store-terminal .store-cmd {
+    display: block;
+    padding-left: 2ch;
+    text-indent: -2ch;
+}
+/* Atomic on its line; only an argument wider than the whole line wraps
+   inside its own box, as a last resort. */
+.store-terminal .store-cmd__arg {
+    display: inline-block;
+    max-width: 100%;
+    text-indent: 0;
+    vertical-align: top;
+}
+/* The two halves of a package argument ('splent-io/' and the feature), so
+   one too long for the line breaks after its slash, not at its hyphen. */
+.store-terminal .store-cmd__part {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: top;
 }
 .store-copy {
     display: inline-flex;
@@ -465,7 +513,7 @@
 }
 .store-copy:hover { color: #1a73b2; background: #eaf3fb; border-color: #cfe3f3; }
 .store-copy .store-icon { width: .9rem; height: .9rem; }
-.store-install__hint { color: #8a97ad; font-size: .8rem; margin: .6rem 0 0; }
+.store-install__hint { color: #5b6880; font-size: .8rem; margin: .6rem 0 0; }
 
 /* Metadata list (right column) */
 .store-meta-card {
@@ -484,13 +532,13 @@
     font-size: .88rem;
 }
 .store-meta-row:first-child { border-top: 0; }
-.store-meta-row__label { color: #8a97ad; font-weight: 500; flex: 0 0 auto; }
+.store-meta-row__label { color: #5b6880; font-weight: 500; flex: 0 0 auto; }
 .store-meta-row__value { color: #2a3448; font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
 .store-meta-row__value a { display: inline-flex; align-items: center; gap: .3rem; }
 .store-meta-row__value .store-pill { font-size: .74rem; }
 .store-ok { color: #1a7f4e; }
-.store-muted { color: #8a97ad; font-weight: 500; }
-.store-warn { color: #b98a00; }
+.store-muted { color: #5b6880; font-weight: 500; }
+.store-warn { color: #8a6a00; }
 .store-meta-row--note {
     display: block;
     font-size: .82rem;
@@ -541,7 +589,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .08em;
-    color: #8a97ad;
+    color: #5b6880;
     margin: 0 0 .45rem;
 }
 .store-spl-block__label .store-icon { width: .85rem; height: .85rem; }
@@ -556,7 +604,7 @@
     margin-bottom: .5rem;
 }
 .store-spl-group__name { font-size: .82rem; font-weight: 700; color: #2a3448; margin: 0 0 .4rem; }
-.store-spl-group__kind { font-weight: 500; color: #8a97ad; }
+.store-spl-group__kind { font-weight: 500; color: #5b6880; }
 .store-spl-card__cta { margin-top: auto; padding-top: .5rem; }
 .store-spl-card__cta .btn { display: inline-flex; align-items: center; gap: .5rem; }
 
@@ -583,12 +631,14 @@
 .cfg-spl-card:hover { transform: translateY(-2px); border-color: #9cc6e6; box-shadow: 0 12px 30px rgba(10, 15, 26, .08); }
 .cfg-spl-card__desc { color: #61708a; font-size: .92rem; margin: 0; flex: 1; }
 .cfg-spl-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.cfg-spl-card__count { color: #8a97ad; font-size: .85rem; font-weight: 600; }
+.cfg-spl-card__count { color: #5b6880; font-size: .85rem; font-weight: 600; }
 
 /* Configure page: two columns */
 .cfg-cols {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 380px;
+    /* 420px holds 'splent-io/splent_feature_session_filesystem' (the
+       longest package of the catalogue) on one line of the build commands. */
+    grid-template-columns: minmax(0, 1fr) 420px;
     gap: 2.5rem;
     align-items: start;
     padding: 2rem 0 3.5rem;
@@ -611,12 +661,12 @@
     transition: border-color .12s ease, box-shadow .12s ease;
 }
 .cfg-field__input:focus { border-color: #1a73b2; box-shadow: 0 0 0 3px rgba(26, 115, 178, .15); }
-.cfg-field__help { color: #8a97ad; font-size: .8rem; margin: .35rem 0 0; }
+.cfg-field__help { color: #5b6880; font-size: .8rem; margin: .35rem 0 0; }
 
 .cfg-section { margin-bottom: 2rem; }
 .cfg-section__title { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; font-weight: 700; margin: 0 0 .2rem; }
 .cfg-section__title .store-icon { color: #1a73b2; }
-.cfg-section__hint { color: #8a97ad; font-size: .85rem; margin: 0 0 .85rem; }
+.cfg-section__hint { color: #5b6880; font-size: .85rem; margin: 0 0 .85rem; }
 .cfg-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .6rem; }
 
 /* Selectable option cards (checkbox/radio hidden, card is the control) */
@@ -656,7 +706,7 @@
     color: #ffffff;
 }
 .cfg-option__name { display: block; font-weight: 700; font-size: .92rem; color: #0a0f1a; }
-.cfg-option__pkg { display: block; color: #8a97ad; font-size: .76rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.cfg-option__pkg { display: block; color: #5b6880; font-size: .76rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
 /* Locked (mandatory) options: included, not clickable */
 .cfg-option--locked { cursor: default; }
 .cfg-option--locked .cfg-option__box { background: #f7f9fc; border-color: #e3e9f1; }
@@ -698,7 +748,7 @@
     margin: 0 0 .35rem;
 }
 .cfg-aside-block__title .store-icon { color: #1a73b2; }
-.cfg-aside-block__hint { color: #8a97ad; font-size: .8rem; margin: 0 0 .7rem; }
+.cfg-aside-block__hint { color: #5b6880; font-size: .8rem; margin: 0 0 .7rem; }
 .cfg-aside-block--auto { background: #fffdf4; border-color: #f3dfa0; }
 .cfg-aside-block--auto .cfg-aside-block__title .store-icon { color: #b98a00; }
 
@@ -716,10 +766,19 @@
 .store-backlink:hover { color: #1a73b2; text-decoration: none; }
 
 /* ── Publish page: numbered how-to ──────────────────────────────────────── */
-.store-howto { display: flex; flex-direction: column; gap: 1.1rem; margin: 1.6rem 0 2.4rem; }
+.store-howto {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin: 1.6rem 0 2.4rem;
+    /* An <ol>: drop the browser's list indent so the steps line up with the
+       hero text and the side box. */
+    padding-left: 0;
+    list-style: none;
+}
 .store-howto__step {
     display: grid;
-    grid-template-columns: 44px 1fr;
+    grid-template-columns: 44px minmax(0, 1fr);
     gap: 1rem;
     background: #fff;
     border: 1px solid #dbe4ef;
@@ -753,13 +812,21 @@
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 980px) {
-    .store-cols, .cfg-cols { grid-template-columns: 1fr; gap: 1.5rem; }
+    /* minmax(0, 1fr), not 1fr: a bare 1fr track is never narrower than its
+       widest content, and one long command made a 390px phone 790px wide. */
+    .store-cols, .cfg-cols { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .store-side, .cfg-panel { position: static; }
 }
 @media (max-width: 560px) {
     .store-search { flex-direction: column; gap: .35rem; }
     .store-search__btn { justify-content: center; }
     .store-detail-head { flex-direction: column; }
+    /* The label above its values, so route and hook chips get the full
+       width instead of about 200px. */
+    .store-contract-row { flex-direction: column; gap: .35rem; }
+    .store-contract-row__label { flex: none; padding-top: 0; }
+    .store-howto__step { grid-template-columns: 32px minmax(0, 1fr); gap: .75rem; padding: 1rem; }
+    .store-howto__num { width: 32px; height: 32px; font-size: .9rem; }
 }
 
 
@@ -783,8 +850,15 @@
 .store-spl-row__title { display: flex; align-items: flex-start; gap: .75rem; }
 .store-spl-row__title > .store-icon { color: #1a73b2; margin-top: .2rem; flex-shrink: 0; }
 .store-spl-row__name { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; margin: 0; }
+.store-spl-row__name a { color: inherit; text-decoration: none; }
+.store-spl-row__name a:hover { color: #1a73b2; text-decoration: underline; }
 .store-spl-row__desc { color: #61708a; font-size: .92rem; margin: .25rem 0 0; max-width: 62ch; }
-.store-spl-row__cta { flex-shrink: 0; }
+.store-spl-row__cta {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
 .store-fold { border-top: 1px solid #edf1f7; }
 .store-fold__summary {
     display: flex;
@@ -800,12 +874,12 @@
 }
 .store-fold__summary::-webkit-details-marker { display: none; }
 .store-fold__summary > .store-icon:first-child { width: .95rem; height: .95rem; color: #1a73b2; }
-.store-fold__summary > .store-icon:last-child { margin-left: auto; color: #8a97ad; transition: transform .15s ease; }
+.store-fold__summary > .store-icon:last-child { margin-left: auto; color: #5b6880; transition: transform .15s ease; }
 .store-fold[open] .store-fold__summary > .store-icon:last-child { transform: rotate(180deg); }
 .store-fold__label { text-transform: uppercase; letter-spacing: .07em; }
 .store-fold__label--mandatory { color: #1a7f4e; }
 .store-fold__label--alt { color: #8a6a00; }
-.store-fold__hint { font-weight: 500; color: #8a97ad; font-size: .8rem; text-transform: none; letter-spacing: 0; }
+.store-fold__hint { font-weight: 500; color: #5b6880; font-size: .8rem; text-transform: none; letter-spacing: 0; }
 .store-fold__count {
     background: #eaf3fb;
     color: #105b99;
@@ -817,18 +891,13 @@
 .store-fold__body { padding: .1rem .2rem .9rem; }
 
 
-/* Configurator: auto-required option state */
-.cfg-option--auto {
+/* Configurator: a feature added because the selection requires it. The
+   configurator marks the card .cfg-option--required and draws its amber
+   state itself, but the card is also checked, and the checked rule above
+   is more specific, so the store keeps the amber here. */
+.cfg-option--required .cfg-option__input:checked + .cfg-option__box {
     background: #fffdf4;
-    border-color: #e9d489 !important;
-}
-.cfg-option--auto::after {
-    content: attr(data-auto-label);
-    display: block;
-    color: #8a6a00;
-    font-size: .72rem;
-    font-weight: 600;
-    margin-top: .3rem;
+    border-color: #e9d489;
 }
 
 
@@ -840,7 +909,10 @@
 #sp-adminbar { display: none !important; }
 body.cms-public { padding-top: 0 !important; }
 
-/* Minimal auth control in the public header (skin_store layout.nav hook). */
+/* The account entry at the far right of the public header (skin_store
+   layout.nav.end hook): a Log in pill, or an Account menu built on the
+   theme's nav dropdown (.site-nav__group, opened by hover, focus or the
+   caret). */
 .site-nav .store-auth-link {
     margin-left: 1rem;
     padding: .3rem .85rem;
@@ -853,6 +925,90 @@ body.cms-public { padding-top: 0 !important; }
     white-space: nowrap;
 }
 .site-nav .store-auth-link:hover { background: #eaf3fb; text-decoration: none; }
+.site-nav .store-account {
+    margin-left: 1rem;
+    padding: .15rem .3rem .15rem .85rem;
+    border: 1px solid #cfe3f3;
+    border-radius: 999px;
+}
+.site-nav .store-account:hover,
+.site-nav .store-account:focus-within { background: #eaf3fb; }
+.cms-public .site-nav .store-account__link {
+    color: #105b99;
+    font-size: .85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.site-nav .store-account .site-nav__caret { color: #105b99; }
+.site-nav .store-account__menu {
+    left: auto;
+    right: 0;
+    min-width: 13rem;
+    font-size: .92rem;
+}
+/* Bridges the gap under the pill, so the menu stays open on its way. */
+.site-nav .store-account__menu::before {
+    content: "";
+    position: absolute;
+    top: -.6rem;
+    left: 0;
+    right: 0;
+    height: .6rem;
+}
+.store-account__who {
+    max-width: 16rem;
+    padding: .35rem 1rem .5rem;
+    margin-bottom: .3rem;
+    border-bottom: 1px solid #eef2f8;
+    color: #5b6880;
+    font-size: .8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.store-account__out { margin-top: .3rem; padding-top: .3rem; border-top: 1px solid #eef2f8; }
+@media (max-width: 820px) {
+    /* In the stacked mobile menu the entry is a plain row like the others
+       and its links simply follow it. */
+    .site-nav .store-auth-link { margin-left: 0; }
+    .site-nav .store-account { margin-left: 0; padding: 0; border: 0; border-radius: 0; }
+    .site-nav .store-account:hover,
+    .site-nav .store-account:focus-within { background: transparent; }
+    .site-nav .store-account__menu::before { display: none; }
+    .store-account__who { padding: .3rem 0; margin: 0; border: 0; }
+    .store-account__out { margin: 0; padding: 0; border: 0; }
+}
+
+/* ── Log in (and any lone public form) in the store shell ──────────────
+   auth renders its sign-in page in the public shell when the product sets
+   AUTH_LOGIN_LAYOUT=public_base.html, inside .form-page. In the store it
+   is a centred card, like the rest of the storefront. */
+.cms-public .form-page {
+    max-width: 28rem;
+    margin: 2.5rem auto 3.5rem;
+    padding: 1.75rem 1.75rem 1.5rem;
+    background: #ffffff;
+    border: 1px solid #e3e9f1;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(10, 15, 26, .06);
+}
+.cms-public .form-page h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin: 0 0 1.25rem;
+}
+.cms-public .form-page .form-control { background: #ffffff; border-color: #cfd8e6; }
+/* The submit is an <input>, which does not inherit the page font. */
+.cms-public .form-page .btn-primary { width: 100%; margin: .25rem 0 .5rem; font: inherit; font-weight: 600; }
+.cms-public .form-page .form-error { color: #b3261e; }
+.cms-public .form-page .mt-3 { margin-top: 1rem; color: #4a5872; font-size: .92rem; }
+.cms-public .alert-danger { background: #fdeeee; border-color: #f3c4c4; border-left-color: #b3261e; color: #8c2626; }
+.cms-public .alert-warning { background: #fff7e0; border-color: #f3dfa0; border-left-color: #b98a00; color: #6b5310; }
+.cms-public .alert-success { background: #e9f7f1; border-color: #bfe7d3; border-left-color: #1a7f4e; color: #17603e; }
+@media (max-width: 560px) {
+    .cms-public .form-page { margin: 1.5rem auto 2.5rem; padding: 1.25rem 1.1rem; }
+}
 
 /* Feature chips for model features not published in the index: no detail
    page to link to, rendered as a muted chip tagged "external". */
@@ -869,7 +1025,7 @@ body.cms-public { padding-top: 0 !important; }
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .06em;
-    color: #8a97ad;
+    color: #5b6880;
 }
 .store-chip-link__ext { margin-left: .35rem; }
 .cfg-option__ext {

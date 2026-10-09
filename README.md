@@ -16,8 +16,17 @@ configurator); this feature only styles it.
   Inter type.
 - `skin_store.css` (asset order 200): storefront chrome — hero, search, cards,
   detail sheet, terminal snippets, configurator states, collapsible SPL rows.
-- A minimal auth control in the public header (`layout.nav` hook): "Log in" /
-  "Log out", soft against products without the auth feature.
+- One account entry at the far right of the public header (`layout.nav.end`
+  hook). Anonymous visitors get "Log in". Signed-in readers get an "Account"
+  menu built from what the product installs: My account, API tokens (when
+  apikeys is installed), Admin panel (only for a role the admin feature lets
+  into its dashboard) and Log out. It takes over auth's own header link, so
+  there is never a second one, and follows auth's "Log in link in the
+  header" setting (`AUTH_NAV_LOGIN`, or Settings > Access). Soft against
+  products without auth.
+- A store look for auth's sign-in page when the product renders it in the
+  public shell (`AUTH_LOGIN_LAYOUT = "public_base.html"` in the product's
+  `[tool.splent.config]`): a centred card, store buttons and alerts.
 - Suppression of the CMS admin toolbar, which belongs to wp-admin-style
   products and not a public storefront (framework hook-override seam plus a
   CSS belt).
