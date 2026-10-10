@@ -1274,6 +1274,13 @@ body.cms-public { padding-top: 0 !important; }
 }
 
 
+/* A default is one token: on wide screens it breaks only when it does not
+   fit at all, never <product>_db_deploy mid word in a column with room. */
+@media (min-width: 561px) {
+  .store-table__default { max-width: 19rem; }
+  .store-table__default .store-code { overflow-wrap: break-word; word-break: normal; }
+}
+
 /* ── Product lines and configurator ── */
 /* The page of one product line (spl_registry) and the configurator's option
    cards and phone status bar. Everything in this block belongs to those two
