@@ -1272,3 +1272,291 @@ body.cms-public { padding-top: 0 !important; }
     padding: 0 .3rem;
     vertical-align: middle;
 }
+
+
+/* ── Product lines and configurator ── */
+/* The page of one product line (spl_registry) and the configurator's option
+   cards and phone status bar. Everything in this block belongs to those two
+   pages; nothing else in the store uses these classes. */
+
+/* Line page: the side (start a product, the facts) comes first in the
+   document, so a phone shows it before the long feature model. A wide screen
+   puts it on the right, like a feature sheet. */
+.splreg .splreg-cols { padding: 0; }
+.splreg-main { min-width: 0; }
+.splreg-main > .store-section { margin-bottom: 2.5rem; }
+.splreg-main > .store-section:last-child { margin-bottom: 0; }
+@media (min-width: 981px) {
+    .splreg-cols > .splreg-side { order: 2; }
+}
+.splreg-start__next {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-top: .8rem;
+    font-size: .88rem;
+    font-weight: 600;
+}
+.splreg-start__next .store-icon { width: .9rem; height: .9rem; }
+.splreg-facts .splreg__doi a { white-space: nowrap; }
+.splreg-facts .splreg__download { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; }
+
+/* The counts above the model. */
+.splreg-stats { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+.splreg-stats li {
+    font-size: .8rem;
+    font-weight: 600;
+    color: #105b99;
+    background: #eaf3fb;
+    border: 1px solid #cfe3f3;
+    border-radius: 999px;
+    padding: .15rem .65rem;
+    white-space: nowrap;
+}
+
+/* Notes above the tree: an index behind the registry, features the
+   marketplace does not list, and features the rules put in every product. */
+.splreg-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    margin: 0 0 1rem;
+    padding: .8rem 1rem;
+    border: 1px solid #e3e9f1;
+    border-radius: 10px;
+    background: #f7f9fc;
+    color: #2a3448;
+    font-size: .88rem;
+    line-height: 1.55;
+}
+.splreg-callout > .store-icon { margin-top: .2rem; }
+.splreg-callout p { margin: 0; }
+.splreg-callout p + p { margin-top: .35rem; }
+.splreg-callout__title { font-weight: 700; }
+.splreg-callout__list { margin: .3rem 0 0; padding-left: 1.1rem; }
+.splreg-callout__list li + li { margin-top: .2rem; }
+.splreg-callout__names { display: flex; flex-wrap: wrap; gap: .3rem; }
+.splreg-callout--info { background: #eaf3fb; border-color: #cfe3f3; color: #0b4378; }
+.splreg-callout--info > .store-icon { color: #1a73b2; }
+.splreg-callout--warn { background: #fff7e0; border-color: #f3dfa0; color: #6b5310; }
+.splreg-callout--warn > .store-icon { color: #b98a00; }
+
+/* The tree: two branches (always included, optional), each a list of
+   features and groups in the order the model declares them. */
+.splreg-tree { display: flex; flex-direction: column; gap: 1.1rem; }
+.splreg-branch,
+.splreg-rules {
+    background: #ffffff;
+    border: 1px solid #e3e9f1;
+    border-radius: 12px;
+    padding: 1rem 1.15rem .55rem;
+}
+.splreg-rules { margin-top: 1.1rem; padding-bottom: 1rem; }
+.splreg-branch__title {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    margin: 0 0 .2rem;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: #4a5872;
+}
+.splreg-branch__title .store-icon { color: #1a73b2; }
+.splreg-branch--always .splreg-branch__title { color: #1a7f4e; }
+.splreg-branch--always .splreg-branch__title .store-icon { color: #1a7f4e; }
+.splreg-branch__hint { margin: 0 0 .45rem; color: #5b6880; font-size: .84rem; line-height: 1.5; }
+.splreg-tree__list { list-style: none; margin: 0; padding: 0; }
+.splreg-node { border-top: 1px solid #eef2f8; }
+.splreg-tree__list > .splreg-node:first-child { border-top: 0; }
+.splreg-feature { padding: .6rem 0; }
+.splreg-feature__head { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; margin: 0; }
+.splreg-feature__name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .9rem;
+    font-weight: 700;
+    color: #0a0f1a;
+    overflow-wrap: anywhere;
+}
+a.splreg-feature__name { color: #105b99; text-decoration: none; }
+a.splreg-feature__name:hover { color: #0b4378; text-decoration: underline; }
+.splreg-feature__desc { margin: .2rem 0 0; color: #4a5872; font-size: .86rem; line-height: 1.5; }
+.splreg-flag {
+    font-size: .64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    border-radius: 5px;
+    padding: .12rem .45rem;
+    white-space: nowrap;
+}
+.splreg-flag--forced { background: #e9f7f1; color: #17603e; }
+.splreg-flag--external { background: #f4f6f9; color: #5b6880; border: 1px dashed #c9d3e1; }
+
+/* A group: its rule beside its name, its members hanging under a guide. */
+.splreg-node--group { padding: .6rem 0; }
+.splreg-group { border: 1px dashed #cfe3f3; background: #f7fafd; border-radius: 9px; padding: .65rem .85rem .15rem; }
+.splreg-group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; margin: 0 0 .15rem; }
+.splreg-group__name {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .9rem;
+    font-weight: 700;
+    color: #2a3448;
+}
+.splreg-group__name .store-icon { color: #b98a00; }
+.splreg-group__rule { color: #8a6a00; font-size: .8rem; font-weight: 600; }
+@media (max-width: 560px) {
+    /* The rule on a line of its own, so every group reads the same way. */
+    .splreg-group__rule { flex-basis: 100%; }
+}
+.splreg-tree__list--group { margin-left: .3rem; padding-left: .85rem; border-left: 2px solid #cfe3f3; }
+.splreg-tree__list--group > .splreg-node { border-top-color: #e3edf7; }
+
+/* The rules, one sentence per feature. */
+.splreg-rules__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: .45rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: #2a3448;
+    font-size: .88rem;
+    line-height: 1.6;
+}
+
+/* Versions: the current one marked, the verification as a soft label that
+   never reads as a failure for a published release. */
+.splreg-current {
+    display: inline-block;
+    margin-left: .35rem;
+    padding: .08rem .4rem;
+    border-radius: 5px;
+    background: #eaf3fb;
+    color: #0b4378;
+    font-size: .64rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    vertical-align: .1em;
+}
+.splreg-versions .splreg__tag { background: #f4f6f9; border-color: #dbe2ec; color: #4a5872; font-weight: 600; }
+.splreg-versions .splreg__tag--ok { background: #e9f7f1; border-color: #bfe7d3; color: #17603e; }
+.splreg-versions .splreg__tag--warn { background: #fff7e0; border-color: #f3dfa0; color: #6b5310; }
+.splreg-versions .splreg__tag--bad { background: #fdeeee; border-color: #f3c4c4; color: #8c2626; }
+.splreg-versions .splreg__download .store-icon { color: #1a73b2; }
+
+/* Configurator option cards: what the feature does, its released version
+   and a link to its page. The mark sits at the top once a card has more
+   than one line. The link sits in the top corner rather than in a column of
+   its own, so the package below it gets the card's whole width. */
+.cfg-option__box { position: relative; align-items: flex-start; }
+.cfg-option__mark { margin-top: .1rem; }
+.cfg-option__body { flex: 1 1 auto; min-width: 0; }
+.cfg-option__name { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .45rem; padding-right: 1.6rem; }
+.cfg-option__version { font-size: .68rem; }
+.cfg-option__desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin: .15rem 0 .2rem;
+    color: #4a5872;
+    font-size: .8rem;
+    line-height: 1.45;
+}
+/* The package as two boxes, org and name, so a narrow card wraps after the
+   slash and never at the hyphen of "splent-io". Only a name longer than the
+   whole card breaks inside, as a last resort. */
+.cfg-option__pkg { overflow-wrap: normal; }
+.cfg-option__org,
+.cfg-option__package { display: inline-block; max-width: 100%; vertical-align: top; }
+.cfg-option__package { overflow-wrap: anywhere; }
+.cfg-option__link {
+    position: absolute;
+    top: .3rem;
+    right: .3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: #5b6880;
+}
+.cfg-option__link:hover,
+.cfg-option__link:focus-visible { color: #1a73b2; background: rgba(26, 115, 178, .1); text-decoration: none; }
+.cfg-option__link .store-icon { width: 15px; height: 15px; }
+@media (max-width: 560px) {
+    /* The org is the same on every card. */
+    .cfg-option__org { display: none; }
+}
+
+/* Configurator status bar: on a phone the verdict and the commands sit
+   below every option, so the bar keeps the verdict in sight. It is the last
+   thing in the options column and sticks to the bottom of the screen while
+   that column scrolls past, then rests in place right above the panel, so it
+   never covers what it points to. */
+.cfg-bar { display: none; }
+@media (max-width: 980px) {
+    .cfg-bar {
+        position: sticky;
+        bottom: max(.6rem, env(safe-area-inset-bottom, 0px));
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        max-height: 4rem;
+        margin-top: 1rem;
+        padding: .5rem .55rem .5rem .85rem;
+        border-radius: 12px;
+        background: #0f1623;
+        color: #ffffff;
+        box-shadow: 0 10px 28px rgba(10, 15, 26, .28);
+    }
+    .cfg-bar__state { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+    .cfg-bar__icon { display: none; flex: none; }
+    .cfg-bar__icon .store-icon { width: 18px; height: 18px; }
+    .cfg-bar[data-state="checking"] .cfg-bar__icon--checking { display: inline-flex; color: #8b98b3; }
+    .cfg-bar[data-state="valid"] .cfg-bar__icon--valid { display: inline-flex; color: #6fdca8; }
+    .cfg-bar[data-state="invalid"] .cfg-bar__icon--invalid { display: inline-flex; color: #ff9d9d; }
+    .cfg-bar[data-state="error"] .cfg-bar__icon--error { display: inline-flex; color: #fece3e; }
+    .cfg-bar__words { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+    .cfg-bar__text,
+    .cfg-bar__count { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cfg-bar__text { font-size: .88rem; font-weight: 700; }
+    .cfg-bar__count { color: #c6d0e2; font-size: .76rem; }
+    .cfg-bar__count:empty { display: none; }
+    .cfg-bar__link {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        min-height: 40px;
+        margin-left: auto;
+        padding: .4rem .8rem;
+        border-radius: 9px;
+        background: #1a73b2;
+        color: #ffffff;
+        font-size: .84rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .cfg-bar__link:hover,
+    .cfg-bar__link:focus-visible { background: #105b99; color: #ffffff; text-decoration: none; }
+    /* The bar's link lands below the sticky header, not under it. */
+    #cfg-panel,
+    #cfg-commands-section { scroll-margin-top: 84px; }
+}
+@media (max-width: 400px) {
+    /* A 360px phone: a little more room and a slightly smaller face, so the
+       longest package of the catalogue (splent_feature_session_filesystem)
+       fits whole on its line after the slash. */
+    #cfg-commands-section { padding-inline: .8rem; }
+    #cfg-commands-section .store-terminal { padding-inline: .7rem .6rem; }
+    #cfg-commands { font-size: .74rem; }
+}
