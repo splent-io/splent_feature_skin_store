@@ -177,6 +177,16 @@ TEXT_ON_BACKGROUND = [
     (".cfg-option__ext", "#eaf3fb"),
     (".store-search__input::placeholder", "#ffffff"),
     (".cms-public .site-footer__legal", "#0a0f1a"),
+    # The feature sheet's sections.
+    (".store-section__note", "#ffffff"),
+    (".store-cmdlist__help", "#ffffff"),
+    (".store-install__env", "#e3f3f5"),
+    (".store-badge--env", "#e3f3f5"),
+    (".store-badge--required", "#fdeeee"),
+    (".store-table__must", "#ffffff"),
+    (".store-port__host", "#ffffff"),
+    (".store-lines__note", "#ffffff"),
+    (".store-rule__verb", "#ffffff"),
 ]
 
 
@@ -220,3 +230,81 @@ def test_structured_command_arguments_stay_whole():
 
 def test_the_login_button_uses_the_page_font():
     assert "inherit" in _merged(".cms-public .form-page .btn-primary")["font"]
+
+
+# ── 5. The phone audit ────────────────────────────────────────────────────
+
+
+def test_the_install_box_comes_first_on_a_one_column_sheet():
+    """At 980px and below the Install box sat under every section, the last
+    thing a reader reached. The sheet becomes one flex column, the side
+    column dissolves and the box is ordered first."""
+    media = "max-width: 980px"
+    assert _merged(".store-cols--sheet", media)["display"] == "flex"
+    assert _merged(".store-cols--sheet", media)["align-items"] == "stretch"
+    assert _merged(".store-cols--sheet .store-side", media)["display"] == "contents"
+    assert _merged(".store-cols--sheet .store-install--lead", media)["order"] == "-1"
+
+
+def test_card_meta_items_wrap_whole():
+    """At 360px "used by 1" broke over two lines and a category ran out of
+    the card."""
+    assert _merged(".store-card__meta")["flex-wrap"] == "wrap"
+    assert _merged(".store-meta-item")["white-space"] == "nowrap"
+
+
+def test_filters_are_one_scrolling_row_on_a_phone():
+    row = _merged(".store-chiprow", media="max-width: 560px")
+    assert row["flex-wrap"] == "nowrap"
+    assert row["overflow-x"] == "auto"
+
+
+def test_the_search_stays_one_row_with_a_thumb_sized_button():
+    search = _merged(".store-search", media="max-width: 560px")
+    assert search.get("flex-direction", "row") == "row"
+    button = _merged(".store-search__btn", media="max-width: 560px")
+    assert button["min-height"] == "44px"
+    assert button["min-width"] == "44px"
+
+
+def test_the_monogram_stays_beside_the_name_on_a_phone():
+    head = _merged(".store-detail-head", media="max-width: 560px")
+    assert head.get("flex-direction", "row") == "row"
+    mono = _merged(".store-detail-head .store-mono--lg", media="max-width: 560px")
+    assert mono["width"] == "52px"
+
+
+def test_a_group_hint_takes_its_own_line_on_a_phone():
+    """ "choose exactly one" wrapped beside the label and pushed the count
+    into the middle of the row."""
+    assert (
+        _merged(".store-fold__summary", media="max-width: 560px")["flex-wrap"] == "wrap"
+    )
+    assert (
+        _merged(".store-fold__hint", media="max-width: 560px")["flex-basis"] == "100%"
+    )
+
+
+def test_product_lines_share_one_left_edge_on_a_phone():
+    media = "max-width: 560px"
+    assert _merged(".store-spl-row__title > .store-icon", media)["display"] == "none"
+    assert _merged(".store-spl-row__cta", media)["width"] == "100%"
+
+
+def test_publish_steps_put_the_number_on_the_title_line():
+    media = "max-width: 560px"
+    assert _merged(".store-howto__step > div", media)["display"] == "contents"
+    assert (
+        _merged(".store-howto__step > div > .store-howto__title", media)["grid-column"]
+        == "2"
+    )
+
+
+def test_a_link_icon_never_wraps_alone():
+    assert _merged(".store-nowrap")["white-space"] == "nowrap"
+
+
+def test_tags_wrap_with_room_between_them():
+    tags = _merged(".store-tags")
+    assert tags["flex-wrap"] == "wrap"
+    assert "gap" in tags

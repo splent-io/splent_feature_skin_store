@@ -14,6 +14,8 @@
 /* ── Utilities ──────────────────────────────────────────────────────────── */
 .is-hidden { display: none !important; }
 .store-icon { width: 1em; height: 1em; vertical-align: -0.125em; flex: 0 0 auto; }
+/* Keeps a link's closing icon on the line of its last word. */
+.store-nowrap { white-space: nowrap; }
 
 /* ── Shell: header light + footer ink ───────────────────────────────────── */
 .cms-public .site-header { background: rgba(255, 255, 255, .92); }
@@ -48,6 +50,9 @@
 }
 .store-hero--slim { padding-block: 2.5rem 2.25rem; }
 .store-hero--slim .store-hero__subtitle { margin-bottom: 0; }
+/* A search or a filter is under way: the hero is just the search box, so
+   the results start near the top of the screen. */
+.store-hero--searching .store-hero__title { font-size: clamp(1.35rem, 3vw, 1.8rem); margin-bottom: 1rem; }
 .store-hero__title {
     color: #ffffff;
     font-size: clamp(1.9rem, 4.5vw, 2.9rem);
@@ -114,6 +119,8 @@
 }
 .store-hero__stats strong { color: #ffffff; font-weight: 700; }
 .store-hero__stats .store-dot { color: #2a3448; }
+.store-hero__statlink { color: inherit; }
+.store-hero__statlink:hover { color: #ffffff; }
 
 /* ══════════════════════════════════════════════════════════════════════════
    FILTER CHIPS
@@ -218,15 +225,17 @@
 }
 .store-card__meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: .9rem;
+    gap: .35rem .9rem;
     color: #5b6880;
     font-size: .8rem;
     border-top: 1px solid #eef2f8;
     padding-top: .6rem;
 }
 .store-card__meta .store-icon { width: .95rem; height: .95rem; }
-.store-meta-item { display: inline-flex; align-items: center; gap: .3rem; }
+/* An item wraps to the next line whole: "used by 1" never splits in two. */
+.store-meta-item { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
 .store-meta-item--ok { color: #1a7f4e; }
 
 /* Monogram: feature initial on brand-50 */
@@ -276,6 +285,10 @@
 .store-badge--light { background: #e9f7f1; color: #17603e; }
 .store-badge--service { background: #f1edfb; color: #4c3a99; }
 .store-badge--config { background: #fff7e0; color: #6b5310; }
+/* A feature limited to one environment (contract env = dev or prod). */
+.store-badge--env { background: #e3f3f5; color: #0d5560; }
+/* A setting without a default: the product must give it a value. */
+.store-badge--required { background: #fdeeee; color: #8c2626; }
 
 /* Empty state */
 .store-empty {
@@ -316,7 +329,9 @@
 /* Two columns: content + sticky side */
 .store-cols {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
+    /* 360px holds the longest package of the catalogue
+       (splent_feature_session_filesystem) on one line of the Install box. */
+    grid-template-columns: minmax(0, 1fr) 360px;
     gap: 2.5rem;
     align-items: start;
     padding: 1.75rem 0 3.5rem;
@@ -337,7 +352,10 @@
     margin: 0 0 .75rem;
 }
 .store-section__title .store-icon { color: #1a73b2; }
+.store-section__title .store-badge { margin-left: .2rem; }
 .store-about { color: #2a3448; font-size: 1rem; line-height: 1.65; margin: 0; }
+/* The line under a section that says what to do with it. */
+.store-section__note { color: #5b6880; font-size: .84rem; line-height: 1.55; margin: .6rem 0 0; }
 
 /* Contract rows (Provides) */
 .store-contract { border: 1px solid #e3e9f1; border-radius: 10px; background: #ffffff; }
@@ -392,6 +410,86 @@
 .store-chip-link:hover { background: #cfe3f3; text-decoration: none; color: #082f57; }
 .store-chipset { display: flex; flex-wrap: wrap; gap: .4rem; }
 
+/* ── Feature sheet sections ─────────────────────────────────────────────
+   Plain text in a contract row, beside the code chips of the others. */
+.store-plain { color: #2a3448; font-size: .88rem; line-height: 1.5; padding-top: .1rem; }
+/* "Project with ResearchProjectMixin": two identifiers and the word that
+   joins them, kept together. */
+.store-pair { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem; color: #4a5872; font-size: .82rem; }
+.store-pair + .store-pair { margin-left: .4rem; }
+
+/* Commands: one terminal line each, its summary underneath. */
+.store-cmdlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8rem; }
+.store-cmdlist .store-terminal { align-items: flex-start; }
+.store-cmdlist .store-copy { margin: -.2rem -.25rem -.2rem 0; }
+.store-cmdlist__help { color: #4a5872; font-size: .86rem; line-height: 1.5; margin: .35rem 0 0 .2rem; }
+
+/* Configuration: setting, default, what it does. */
+.store-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border: 1px solid #e3e9f1;
+    border-radius: 10px;
+    font-size: .88rem;
+}
+.store-table th,
+.store-table td {
+    padding: .7rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid #eef2f8;
+}
+.store-table thead th {
+    border-top: 0;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: #5b6880;
+    padding-block: .6rem .5rem;
+}
+/* The setting's name never breaks: its column takes the name's width and
+   the description has the rest. A long default (a URL) wraps in its cell. */
+.store-table tbody th { font-weight: 400; width: 1%; white-space: nowrap; }
+.store-table__default { min-width: 6rem; max-width: 16rem; }
+.store-table__help { color: #2a3448; line-height: 1.55; }
+.store-table__must { display: block; margin-top: .25rem; color: #8c2626; font-size: .8rem; font-weight: 600; }
+
+/* Services and ports. */
+.store-portlist { flex-direction: column; gap: .4rem; }
+.store-port { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.store-port__host { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem; color: #5b6880; font-size: .8rem; }
+
+/* In product lines: one row per line, its place in the model. */
+.store-lines { list-style: none; margin: 0; padding: 0; background: #ffffff; border: 1px solid #e3e9f1; border-radius: 10px; }
+.store-lines__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .7rem;
+    padding: .7rem 1rem;
+    border-top: 1px solid #eef2f8;
+}
+.store-lines__item:first-child { border-top: 0; }
+.store-lines__name { font-weight: 700; color: #0b4378; }
+.store-lines__note { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; color: #5b6880; font-size: .82rem; }
+
+/* A white panel for a block of prose and commands (publish page). */
+.store-panel {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    background: #ffffff;
+    border: 1px solid #dbe4ef;
+    border-radius: 12px;
+    padding: 1.15rem 1.3rem;
+}
+.store-panel .store-cmdlist { gap: .5rem; }
+/* Links side by side, each moving to the next line whole. */
+.store-linkrow { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; }
+
 /* Install block: light command snippet (PyPI-style) */
 .store-install {
     background: #ffffff;
@@ -421,6 +519,7 @@
     margin: 0 0 .7rem;
 }
 .store-install__title .store-icon { color: #1a73b2; }
+.store-install .store-terminal code { font-size: .8rem; }
 .store-terminal {
     display: flex;
     align-items: flex-start;
@@ -512,8 +611,21 @@
     transition: color .12s ease, background .12s ease, border-color .12s ease;
 }
 .store-copy:hover { color: #1a73b2; background: #eaf3fb; border-color: #cfe3f3; }
+/* Just copied: said in colour as well as in the label, which a phone hides
+   on a command's button. */
+.store-copy.is-copied { color: #1a7f4e; background: #e9f7f1; border-color: #bfe7d3; }
 .store-copy .store-icon { width: .9rem; height: .9rem; }
 .store-install__hint { color: #5b6880; font-size: .8rem; margin: .6rem 0 0; }
+/* Why the command carries --dev or --prod. */
+.store-install__env {
+    margin: .7rem 0 0;
+    padding: .5rem .7rem;
+    border-radius: 8px;
+    background: #e3f3f5;
+    color: #0d5560;
+    font-size: .8rem;
+    line-height: 1.5;
+}
 
 /* Metadata list (right column) */
 .store-meta-card {
@@ -545,6 +657,22 @@
     line-height: 1.5;
     padding-top: .2rem;
 }
+/* Tags: small search links that wrap with room between them, quieter than
+   the filter chips of the catalogue. */
+.store-meta-row--tags { align-items: flex-start; }
+.store-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
+.store-meta-row__value a.store-tag {
+    display: inline-block;
+    padding: .12rem .5rem;
+    border: 1px solid #f3dfa0;
+    border-radius: 6px;
+    background: #fff7e0;
+    color: #6b5310;
+    font-size: .78rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.store-meta-row__value a.store-tag:hover { background: #fdecb5; color: #4f3d0b; }
 
 /* Alerts */
 .store-alert {
@@ -557,7 +685,8 @@
 .store-alert--warn { background: #fff7e0; border-color: #f3dfa0; color: #6b5310; }
 .store-alert--warn .store-icon { color: #b98a00; }
 .store-alert ul { margin: 0; padding-left: 1.1rem; }
-.store-alert li { margin: .25rem 0; }
+.store-alert li { margin: .25rem 0; line-height: 2; }
+.store-alert li .store-chip-link { margin-right: .3rem; }
 
 /* ══════════════════════════════════════════════════════════════════════════
    PRODUCT LINES (SPLs)
@@ -816,17 +945,91 @@
        widest content, and one long command made a 390px phone 790px wide. */
     .store-cols, .cfg-cols { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .store-side, .cfg-panel { position: static; }
+    /* A feature sheet in one column puts the Install box first, where a
+       reader looks for it, and the facts card after the sections. The side
+       column dissolves so its two boxes can be ordered on their own. */
+    .store-cols--sheet { display: flex; flex-direction: column; align-items: stretch; }
+    .store-cols--sheet > * { min-width: 0; }
+    .store-cols--sheet .store-side { display: contents; }
+    .store-cols--sheet .store-install--lead { order: -1; }
 }
 @media (max-width: 560px) {
-    .store-search { flex-direction: column; gap: .35rem; }
-    .store-search__btn { justify-content: center; }
-    .store-detail-head { flex-direction: column; }
+    /* A short hero: the results start on the first screen of a phone. */
+    .store-hero { padding-block: 1.6rem 1.4rem; }
+    .store-hero--slim { padding-block: 1.25rem 1.15rem; }
+    .store-hero__title { font-size: 1.6rem; }
+    .store-hero--searching .store-hero__title { font-size: 1.25rem; margin-bottom: .75rem; }
+    .store-hero__subtitle { font-size: .98rem; line-height: 1.5; margin-bottom: 1.1rem; }
+    .store-hero__stats { margin-top: .9rem; font-size: .88rem; }
+    /* The search stays one row, its button an icon: 16px text so iOS does
+       not zoom into the field. */
+    .store-search { padding: .3rem; }
+    .store-search__input { font-size: 1rem; padding: .55rem .7rem; }
+    .store-search__btn { min-width: 44px; min-height: 44px; justify-content: center; padding: .5rem .75rem; }
+    .store-search__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+    /* Each filter is one row that scrolls sideways, edge to edge. */
+    .store-toolbar { padding-top: 1rem; }
+    .store-chiprow {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: -1.25rem;
+        padding: .1rem 1.25rem .3rem;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .store-chiprow::-webkit-scrollbar { display: none; }
+    .store-chiprow > * { flex: 0 0 auto; white-space: nowrap; }
+    .store-chip { min-height: 40px; padding-inline: 1rem; }
+    .store-resultline { margin: .4rem 0 .9rem; }
+    /* The monogram stays beside the name, smaller. */
+    .store-detail-head { gap: .9rem; padding: 1.1rem 0 1.25rem; }
+    .store-detail-head .store-mono--lg { width: 52px; height: 52px; font-size: 1.45rem; border-radius: 12px; }
     /* The label above its values, so route and hook chips get the full
        width instead of about 200px. */
     .store-contract-row { flex-direction: column; gap: .35rem; }
     .store-contract-row__label { flex: none; padding-top: 0; }
-    .store-howto__step { grid-template-columns: 32px minmax(0, 1fr); gap: .75rem; padding: 1rem; }
-    .store-howto__num { width: 32px; height: 32px; font-size: .9rem; }
+    /* Configuration as stacked cards: the setting, then its default, then
+       what it does. */
+    .store-table, .store-table tbody, .store-table tr, .store-table th, .store-table td { display: block; width: auto; }
+    .store-table thead { display: none; }
+    .store-table tbody tr { padding: .7rem 1rem; border-top: 1px solid #eef2f8; }
+    .store-table tbody tr:first-child { border-top: 0; }
+    .store-table tbody th, .store-table td { padding: 0; border: 0; width: auto; max-width: none; white-space: normal; }
+    .store-table td { margin-top: .35rem; }
+    .store-table__default:has(.store-code)::before,
+    .store-table__default:has(.store-muted)::before {
+        content: attr(data-label) " ";
+        color: #5b6880;
+        font-size: .78rem;
+        font-weight: 600;
+    }
+    /* Publish steps: the number sits on the title's line. */
+    .store-howto { gap: .8rem; margin: 1rem 0 1.75rem; }
+    .store-howto__step { grid-template-columns: 28px minmax(0, 1fr); gap: .45rem .6rem; padding: .95rem 1rem; }
+    .store-howto__step > div { display: contents; }
+    .store-howto__step > div > * { grid-column: 1 / -1; }
+    .store-howto__step > div > .store-howto__title { grid-column: 2; align-self: center; margin: 0; }
+    .store-howto__num { width: 28px; height: 28px; font-size: .85rem; }
+    .store-howto__step .store-terminal { margin-top: .3rem; }
+    .store-panel { padding: 1rem; }
+    /* A command's Copy button is its icon alone, so the command keeps the
+       width (the button still names itself to a screen reader). */
+    .store-cmdlist .store-copy span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+    .store-cmdlist .store-copy { min-width: 36px; min-height: 36px; justify-content: center; }
 }
 
 
@@ -889,6 +1092,27 @@
     padding: .1rem .55rem;
 }
 .store-fold__body { padding: .1rem .2rem .9rem; }
+/* A line's rules, "signup needs auth", in as many columns as fit. */
+.store-rules {
+    list-style: none;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: .45rem 1rem;
+}
+.store-rule { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; color: #4a5872; font-size: .84rem; }
+.store-rule__verb { color: #5b6880; }
+@media (max-width: 560px) {
+    /* One left edge for the name, the description, the button and the
+       blocks: the icon goes, the button takes the width. */
+    .store-spl-row { padding: 1.1rem 1rem; }
+    .store-spl-row__title > .store-icon { display: none; }
+    .store-spl-row__cta { width: 100%; justify-content: center; }
+    /* The hint takes a line of its own under the label, and the count
+       stays beside the label instead of floating between them. */
+    .store-fold__summary { flex-wrap: wrap; row-gap: .1rem; }
+    .store-fold__hint { order: 10; flex-basis: 100%; padding-left: 1.5rem; }
+}
 
 
 /* Configurator: a feature added because the selection requires it. The
@@ -968,10 +1192,24 @@ body.cms-public { padding-top: 0 !important; }
 }
 .store-account__out { margin-top: .3rem; padding-top: .3rem; border-top: 1px solid #eef2f8; }
 @media (max-width: 820px) {
-    /* In the stacked mobile menu the entry is a plain row like the others
-       and its links simply follow it. */
-    .site-nav .store-auth-link { margin-left: 0; }
-    .site-nav .store-account { margin-left: 0; padding: 0; border: 0; border-radius: 0; }
+    /* In the stacked mobile menu Log in closes the list as a full-width
+       button, and the Account entry is a plain row like the others, its
+       links following it. */
+    .site-nav .store-auth-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        margin: .7rem 0 .2rem;
+        font-size: .95rem;
+    }
+    .site-nav .store-account {
+        margin-left: 0;
+        padding: 0;
+        border: 0;
+        border-top: 1px solid var(--brand-border, #e3e9f1);
+        border-radius: 0;
+    }
     .site-nav .store-account:hover,
     .site-nav .store-account:focus-within { background: transparent; }
     .site-nav .store-account__menu::before { display: none; }
