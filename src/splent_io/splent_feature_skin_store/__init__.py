@@ -20,7 +20,9 @@ STORE_TOKENS = {
     "font_body": "'Inter', system-ui, sans-serif",
     "font_heading": "'Inter', system-ui, sans-serif",
     "font_display": "'Inter', system-ui, sans-serif",
-    "font_url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    # Inter as the theme serves it itself (its "fonts" entry), not as
+    # Google Fonts does.
+    "font_url": "theme:inter",
 }
 
 
