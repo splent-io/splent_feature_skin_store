@@ -26,7 +26,7 @@ import importlib
 import sys
 
 from flask_babel import gettext as _
-from markupsafe import Markup, escape
+from markupsafe import Markup
 
 from splent_framework.hooks.template_hooks import (
     register_template_hook,
@@ -76,8 +76,12 @@ def _account_links(user, endpoints):
 def _menu_item(endpoint, label, current):
     from flask import url_for
 
-    mark = ' class="is-current" aria-current="page"' if endpoint == current else ""
-    return f'<li><a href="{url_for(endpoint)}"{mark}>{escape(label)}</a></li>'
+    mark = (
+        Markup(' class="is-current" aria-current="page"') if endpoint == current else ""
+    )
+    return Markup('<li><a href="{}"{}>{}</a></li>').format(
+        url_for(endpoint), mark, label
+    )
 
 
 def store_auth_link():
@@ -88,35 +92,41 @@ def store_auth_link():
         if not get_config("auth").get("nav_login", True):
             return ""
 
+        link = Markup('<a class="store-auth-link" href="{}">{}</a>')
         if not (current_user and getattr(current_user, "is_authenticated", False)):
-            return Markup(
-                f'<a class="store-auth-link" href="{url_for("auth.login")}">'
-                f"{escape(_('Log in'))}</a>"
-            )
+            return link.format(url_for("auth.login"), _("Log in"))
 
         logout_url = url_for("auth.logout")
         links = _account_links(current_user, current_app.view_functions)
         if not links:
-            return Markup(
-                f'<a class="store-auth-link" href="{logout_url}">'
-                f"{escape(_('Log out'))}</a>"
-            )
+            return link.format(logout_url, _("Log out"))
 
         current = request.endpoint
         email = getattr(current_user, "email", None)
-        who = f'<li class="store-account__who">{escape(email)}</li>' if email else ""
-        items = "".join(_menu_item(ep, label, current) for ep, label in links)
+        who = (
+            Markup('<li class="store-account__who">{}</li>').format(email)
+            if email
+            else ""
+        )
+        items = Markup("").join(_menu_item(ep, label, current) for ep, label in links)
         active = " is-active" if current in {ep for ep, _label in links} else ""
         return Markup(
-            f'<div class="site-nav__group store-account{active}">'
-            f'<a class="store-account__link" href="{url_for(links[0][0])}">'
-            f"{escape(_('Account'))}</a>"
+            '<div class="site-nav__group store-account{}">'
+            '<a class="store-account__link" href="{}">{}</a>'
             '<button class="site-nav__caret" type="button" aria-haspopup="true" '
-            f'aria-expanded="false" aria-label="{escape(_("Account menu"))}">'
-            f"{_CARET}</button>"
-            f'<ul class="site-nav__menu store-account__menu">{who}{items}'
-            f'<li class="store-account__out"><a href="{logout_url}">'
-            f"{escape(_('Log out'))}</a></li></ul></div>"
+            'aria-expanded="false" aria-label="{}">{}</button>'
+            '<ul class="site-nav__menu store-account__menu">{}{}'
+            '<li class="store-account__out"><a href="{}">{}</a></li></ul></div>'
+        ).format(
+            active,
+            url_for(links[0][0]),
+            _("Account"),
+            _("Account menu"),
+            Markup(_CARET),
+            who,
+            items,
+            logout_url,
+            _("Log out"),
         )
     except Exception:
         return ""
