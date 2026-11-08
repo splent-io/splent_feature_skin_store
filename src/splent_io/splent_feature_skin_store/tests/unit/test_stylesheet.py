@@ -115,6 +115,17 @@ def test_terminal_commands_wrap_at_spaces_first():
     assert code.get("word-break", "normal") == "normal"
 
 
+def test_a_long_default_stays_inside_the_configuration_table():
+    """A default URL wider than its cell pushed the table past its column and
+    over the help text. On a wide screen the cell lifts the 16rem cap, and
+    the value may break anywhere, which lets the column shrink to fit."""
+    cell = _merged(".store-table__default", media="min-width: 561px")
+    assert cell["max-width"] == "none"
+    code = _merged(".store-table__default .store-code", media="min-width: 561px")
+    assert code["overflow-wrap"] == "anywhere"
+    assert code["max-width"] == "100%"
+
+
 def test_contract_rows_stack_on_a_phone():
     """With the label beside them the route and hook chips had about 200px
     on a phone and broke mid-identifier; stacked, they get the full width."""

@@ -1274,11 +1274,12 @@ body.cms-public { padding-top: 0 !important; }
 }
 
 
-/* A default is one token: on wide screens it breaks only when it does not
-   fit at all, never <product>_db_deploy mid word in a column with room. */
+/* A default is one token. On wide screens its column is wide enough for
+   <product>_db_deploy on one line, and only a value longer than that (a URL)
+   breaks, inside the cell, so the table never spills out of its column. */
 @media (min-width: 561px) {
-  .store-table__default { max-width: 19rem; }
-  .store-table__default .store-code { overflow-wrap: break-word; word-break: normal; }
+  .store-table__default { width: 20rem; max-width: none; }
+  .store-table__default .store-code { max-width: 100%; overflow-wrap: anywhere; word-break: normal; }
 }
 
 /* ── Product lines and configurator ── */
