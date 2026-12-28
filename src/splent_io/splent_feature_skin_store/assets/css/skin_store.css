@@ -51,6 +51,32 @@
     box-shadow: 0 10px 40px -15px rgba(0, 0, 0, .45);
     pointer-events: auto;
 }
+/* Between the burger menu and a wide screen the bar tightens, so its last
+   button never leaves the pill. */
+@media (min-width: 1024px) and (max-width: 1239.98px) {
+    .cms-public .site-header__inner { gap: 10px; padding-left: 14px; }
+    .cms-public .site-nav { gap: 0; }
+    .cms-public .site-nav > a:not(.store-auth-link):not(.splent-source) { padding-inline: 8px; font-size: 13px; }
+    .cms-public .site-nav .splent-source { padding-inline: 11px; }
+}
+@media (min-width: 1024px) and (max-width: 1099.98px) {
+    html .cms-public .site-nav > a:not(.store-auth-link):not(.splent-source) { padding-inline: 5px; font-size: 12.5px; }
+    html .cms-public .site-nav .splent-source { gap: 0; width: 34px; padding: 0; justify-content: center; font-size: 0; }
+    html .cms-public .site-nav .splent-source svg { flex: 0 0 auto; width: 14px; height: 14px; }
+    html .cms-public .site-nav .lang-switch__opt.is-active { display: none; }
+}
+/* Spanish words are longer: Source is its icon alone (its name stays for a
+   screen reader) and the switch shows only the other language. */
+@media (min-width: 1024px) and (max-width: 1159.98px) {
+    html[lang="es"] .cms-public .site-nav > a:not(.store-auth-link):not(.splent-source) { padding-inline: 5px; font-size: 12.5px; }
+    html[lang="es"] .cms-public .site-nav .splent-source { gap: 0; width: 34px; padding: 0; justify-content: center; font-size: 0; }
+    html[lang="es"] .cms-public .site-nav .splent-source svg { flex: 0 0 auto; width: 14px; height: 14px; }
+    html[lang="es"] .cms-public .site-nav .lang-switch__opt.is-active { display: none; }
+}
+/* The page keeps its distance from the edge of the window. */
+@media (min-width: 641px) {
+    .cms-public .container:not(.site-header__inner) { padding-inline: 2.25rem; }
+}
 .cms-public .site-brand { flex: 0 0 auto; }
 .cms-public .site-brand__name { color: #ffffff; letter-spacing: -.01em; }
 .cms-public .site-nav { flex: 1 1 auto; gap: 4px; }
@@ -180,10 +206,10 @@
         radial-gradient(30% 60% at 85% 10%, rgba(254, 206, 62, .07), transparent 70%),
         #0a0f1a;
     color: #e7ecf5;
-    padding-block: 4rem 3.25rem;
+    padding-block: 4.5rem 4rem;
     text-align: left;
 }
-.store-hero--slim { padding-block: 2.5rem 2.25rem; }
+.store-hero--slim { padding-block: 3.25rem 3.25rem; }
 .store-hero--slim .store-hero__subtitle { margin-bottom: 0; }
 /* A search or a filter is under way: the hero is just the search box, so
    the results start near the top of the screen. */
@@ -193,13 +219,15 @@
     font-size: clamp(1.9rem, 4.5vw, 2.9rem);
     font-weight: 800;
     letter-spacing: -.02em;
-    margin-bottom: .4rem;
+    line-height: 1.15;
+    margin-bottom: .9rem;
 }
 .store-hero__subtitle {
     color: #9daac4;
-    font-size: 1.08rem;
-    max-width: 40rem;
-    margin: 0 0 1.75rem;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    max-width: 42rem;
+    margin: 0 0 2rem;
 }
 
 /* Big search */
@@ -248,7 +276,7 @@
     justify-content: flex-start;
     align-items: center;
     gap: .6rem;
-    margin: 1.25rem 0 0;
+    margin: 1.6rem 0 0;
     color: #9daac4;
     font-size: .92rem;
 }
@@ -260,14 +288,15 @@
 /* ══════════════════════════════════════════════════════════════════════════
    FILTER CHIPS
    ══════════════════════════════════════════════════════════════════════════ */
-.store-toolbar { padding-block: 1.5rem .25rem; }
+.store-toolbar { padding-block: 2.5rem .5rem; }
 .store-chiprow {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .45rem;
-    margin-bottom: .6rem;
+    gap: .6rem;
+    margin-bottom: 1rem;
 }
+.store-chiprow--first { margin: 2.5rem 0 1.75rem; }
 .store-chiprow__label {
     font-size: .72rem;
     font-weight: 700;
@@ -303,7 +332,7 @@
     color: #6b5310;
 }
 
-.store-resultline { color: #61708a; font-size: .9rem; margin: .75rem 0 1rem; }
+.store-resultline { color: #61708a; font-size: .9rem; margin: 1.75rem 0 1.25rem; }
 .store-resultline a { font-weight: 600; }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -312,17 +341,17 @@
 .store-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.1rem;
-    padding-bottom: 3rem;
+    gap: 1.5rem;
+    padding-bottom: 5rem;
 }
 .store-card {
     display: flex;
     flex-direction: column;
-    gap: .6rem;
+    gap: 1rem;
     background: #ffffff;
-    border: 1px solid #e3e9f1;
-    border-radius: 12px;
-    padding: 1.15rem 1.2rem;
+    border: 1px solid #dbe4ef;
+    border-radius: 14px;
+    padding: 1.5rem;
     color: inherit;
     text-decoration: none;
     transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
@@ -346,13 +375,13 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-.store-card__badges { display: flex; align-items: center; gap: .4rem; margin-top: .15rem; }
+.store-card__badges { display: flex; align-items: center; gap: .45rem; margin-top: .35rem; }
 .store-card__desc {
     flex: 1;
     margin: 0;
     color: #61708a;
-    font-size: .9rem;
-    line-height: 1.5;
+    font-size: .92rem;
+    line-height: 1.6;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -366,7 +395,7 @@
     color: #5b6880;
     font-size: .8rem;
     border-top: 1px solid #eef2f8;
-    padding-top: .6rem;
+    padding-top: .9rem;
 }
 .store-card__meta .store-icon { width: .95rem; height: .95rem; }
 /* An item wraps to the next line whole: "used by 1" never splits in two. */
@@ -437,7 +466,7 @@
 /* ══════════════════════════════════════════════════════════════════════════
    FEATURE DETAIL — app-listing layout
    ══════════════════════════════════════════════════════════════════════════ */
-.store-crumbs { padding: 1.1rem 0 0; font-size: .88rem; color: #5b6880; }
+.store-crumbs { padding: 1.5rem 0 0; font-size: .88rem; color: #5b6880; }
 .store-crumbs a { color: #61708a; font-weight: 500; }
 .store-crumbs a:hover { color: #1a73b2; }
 .store-crumbs .store-icon { width: .85rem; height: .85rem; }
@@ -445,8 +474,8 @@
 .store-detail-head {
     display: flex;
     align-items: flex-start;
-    gap: 1.25rem;
-    padding: 1.5rem 0 1.75rem;
+    gap: 1.5rem;
+    padding: 2.25rem 0 2.5rem;
     border-bottom: 1px solid #e3e9f1;
 }
 .store-detail-head__body { min-width: 0; }
@@ -454,9 +483,10 @@
     font-size: clamp(1.5rem, 3vw, 2.1rem);
     font-weight: 800;
     letter-spacing: -.02em;
-    margin: 0 0 .2rem;
+    line-height: 1.2;
+    margin: 0 0 .5rem;
 }
-.store-detail-head__org { color: #61708a; font-size: .92rem; margin: 0 0 .6rem; }
+.store-detail-head__org { color: #61708a; font-size: .92rem; margin: 0 0 .85rem; }
 .store-detail-head__org a { color: #61708a; }
 .store-detail-head__org a:hover { color: #1a73b2; }
 .store-detail-head__badges { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
@@ -467,48 +497,48 @@
     /* 360px holds the longest package of the catalogue
        (splent_feature_session_filesystem) on one line of the Install box. */
     grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 2.5rem;
+    gap: 3rem;
     align-items: start;
-    padding: 1.75rem 0 3.5rem;
+    padding: 2.75rem 0 5.5rem;
 }
-.store-side { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 1.25rem; }
+.store-side { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 1.5rem; }
 
-.store-section { margin: 0 0 2rem; }
+.store-section { margin: 0 0 3.5rem; }
 .store-section:last-child { margin-bottom: 0; }
 .store-section__title {
     display: flex;
     align-items: center;
-    gap: .5rem;
-    font-size: .8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    color: #4a5872;
-    margin: 0 0 .75rem;
+    gap: .6rem;
+    font-size: 1.3rem;
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -.015em;
+    color: #14213a;
+    margin: 0 0 1.15rem;
 }
 .store-section__title .store-icon { color: #1a73b2; }
 .store-section__title .store-badge { margin-left: .2rem; }
-.store-about { color: #2a3448; font-size: 1rem; line-height: 1.65; margin: 0; }
+.store-about { color: #2a3448; font-size: 1.05rem; line-height: 1.75; margin: 0; }
 /* The line under a section that says what to do with it. */
-.store-section__note { color: #5b6880; font-size: .84rem; line-height: 1.55; margin: .6rem 0 0; }
+.store-section__note { color: #5b6880; font-size: .9rem; line-height: 1.6; margin: 1rem 0 0; }
 
 /* Contract rows (Provides) */
 .store-contract { border: 1px solid #e3e9f1; border-radius: 10px; background: #ffffff; }
 .store-contract-row {
     display: flex;
-    gap: 1rem;
-    padding: .7rem 1rem;
+    gap: 1.25rem;
+    padding: 1rem 1.25rem;
     border-top: 1px solid #eef2f8;
 }
 .store-contract-row:first-child { border-top: 0; }
 .store-contract-row__label {
-    flex: 0 0 7.5rem;
-    font-size: .78rem;
+    flex: 0 0 8rem;
+    font-size: .86rem;
     font-weight: 600;
     color: #61708a;
     padding-top: .18rem;
 }
-.store-contract-row__values { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+.store-contract-row__values { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 /* Bare variant: contract-style row outside the boxed .store-contract */
 .store-contract-row--bare { padding-inline: 0; border-top: 1px solid #eef2f8; }
 .store-contract-row--bare:first-of-type { border-top: 0; padding-top: 0; }
@@ -532,7 +562,7 @@
     display: inline-flex;
     align-items: center;
     gap: .35rem;
-    padding: .28rem .75rem;
+    padding: .38rem .9rem;
     border-radius: 999px;
     border: 1px solid #cfe3f3;
     background: #eaf3fb;
@@ -543,7 +573,7 @@
     transition: background .12s ease;
 }
 .store-chip-link:hover { background: #cfe3f3; text-decoration: none; color: #082f57; }
-.store-chipset { display: flex; flex-wrap: wrap; gap: .4rem; }
+.store-chipset { display: flex; flex-wrap: wrap; gap: .6rem; }
 
 /* ── Feature sheet sections ─────────────────────────────────────────────
    Plain text in a contract row, beside the code chips of the others. */
@@ -554,10 +584,10 @@
 .store-pair + .store-pair { margin-left: .4rem; }
 
 /* Commands: one terminal line each, its summary underneath. */
-.store-cmdlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8rem; }
+.store-cmdlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.4rem; }
 .store-cmdlist .store-terminal { align-items: flex-start; }
 .store-cmdlist .store-copy { margin: -.2rem -.25rem -.2rem 0; }
-.store-cmdlist__help { color: #4a5872; font-size: .86rem; line-height: 1.5; margin: .35rem 0 0 .2rem; }
+.store-cmdlist__help { color: #4a5872; font-size: .86rem; line-height: 1.6; margin: .6rem 0 0 .2rem; }
 
 /* Configuration: setting, default, what it does. */
 .store-table {
@@ -571,7 +601,7 @@
 }
 .store-table th,
 .store-table td {
-    padding: .7rem 1rem;
+    padding: 1rem 1.25rem;
     text-align: left;
     vertical-align: top;
     border-top: 1px solid #eef2f8;
@@ -583,7 +613,7 @@
     text-transform: uppercase;
     letter-spacing: .07em;
     color: #5b6880;
-    padding-block: .6rem .5rem;
+    padding-block: .85rem .75rem;
 }
 /* The setting's name never breaks: its column takes the name's width and
    the description has the rest. A long default (a URL) wraps in its cell. */
@@ -603,8 +633,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .35rem .7rem;
-    padding: .7rem 1rem;
+    gap: .5rem .8rem;
+    padding: 1rem 1.25rem;
     border-top: 1px solid #eef2f8;
 }
 .store-lines__item:first-child { border-top: 0; }
@@ -615,13 +645,13 @@
 .store-panel {
     display: flex;
     flex-direction: column;
-    gap: .8rem;
+    gap: 1.25rem;
     background: #ffffff;
     border: 1px solid #dbe4ef;
-    border-radius: 12px;
-    padding: 1.15rem 1.3rem;
+    border-radius: 14px;
+    padding: 1.75rem;
 }
-.store-panel .store-cmdlist { gap: .5rem; }
+.store-panel .store-cmdlist { gap: .75rem; }
 /* Links side by side, each moving to the next line whole. */
 .store-linkrow { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; }
 
@@ -630,7 +660,7 @@
     background: #ffffff;
     border: 1px solid #e3e9f1;
     border-radius: 12px;
-    padding: 1.1rem 1.15rem 1.25rem;
+    padding: 1.4rem 1.4rem 1.5rem;
     box-shadow: 0 6px 20px rgba(10, 15, 26, .05);
     position: relative;
 }
@@ -639,19 +669,17 @@
    package name fits on one line. */
 .store-install .store-copy {
     position: absolute;
-    top: .8rem;
-    right: .85rem;
+    top: 1.15rem;
+    right: 1.1rem;
 }
 .store-install__title {
     display: flex;
     align-items: center;
     gap: .5rem;
-    font-size: .8rem;
+    font-size: 1.02rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    color: #4a5872;
-    margin: 0 0 .7rem;
+    color: #14213a;
+    margin: 0 0 1rem;
 }
 .store-install__title .store-icon { color: #1a73b2; }
 .store-install .store-terminal code { font-size: .8rem; }
@@ -879,21 +907,21 @@
 .cfg-spl-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.25rem;
-    padding: 2rem 0 3.5rem;
+    gap: 1.5rem;
+    padding: 3rem 0 5.5rem;
 }
 .cfg-spl-card {
     display: flex;
     flex-direction: column;
-    gap: .75rem;
+    gap: 1.1rem;
     background: #ffffff;
-    border: 1px solid #e3e9f1;
+    border: 1px solid #dbe4ef;
     border-radius: 14px;
-    padding: 1.4rem 1.5rem;
+    padding: 1.75rem;
     transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
 }
 .cfg-spl-card:hover { transform: translateY(-2px); border-color: #9cc6e6; box-shadow: 0 12px 30px rgba(10, 15, 26, .08); }
-.cfg-spl-card__desc { color: #61708a; font-size: .92rem; margin: 0; flex: 1; }
+.cfg-spl-card__desc { color: #61708a; font-size: .94rem; line-height: 1.6; margin: 0; flex: 1; }
 .cfg-spl-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .cfg-spl-card__count { color: #5b6880; font-size: .85rem; font-weight: 600; }
 
@@ -903,14 +931,14 @@
     /* 420px holds 'splent-io/splent_feature_session_filesystem' (the
        longest package of the catalogue) on one line of the build commands. */
     grid-template-columns: minmax(0, 1fr) 420px;
-    gap: 2.5rem;
+    gap: 3rem;
     align-items: start;
-    padding: 2rem 0 3.5rem;
+    padding: 2.75rem 0 5.5rem;
 }
-.cfg-panel { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 1rem; }
+.cfg-panel { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 1.5rem; }
 
-.cfg-field { margin-bottom: 1.75rem; }
-.cfg-field__label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: .4rem; color: #0a0f1a; }
+.cfg-field { margin-bottom: 3rem; }
+.cfg-field__label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: .6rem; color: #0a0f1a; }
 .cfg-field__input {
     width: 100%;
     font: inherit;
@@ -925,13 +953,14 @@
     transition: border-color .12s ease, box-shadow .12s ease;
 }
 .cfg-field__input:focus { border-color: #1a73b2; box-shadow: 0 0 0 3px rgba(26, 115, 178, .15); }
-.cfg-field__help { color: #5b6880; font-size: .8rem; margin: .35rem 0 0; }
+.cfg-field__help { color: #5b6880; font-size: .86rem; margin: .6rem 0 0; }
 
-.cfg-section { margin-bottom: 2rem; }
-.cfg-section__title { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; font-weight: 700; margin: 0 0 .2rem; }
+.cfg-section { margin-bottom: 3rem; }
+.cfg-section__title { display: flex; align-items: center; gap: .5rem; font-size: 1.25rem; font-weight: 750; letter-spacing: -.015em; margin: 0 0 1.1rem; }
+.cfg-section__title:has(+ .cfg-section__hint) { margin-bottom: .35rem; }
 .cfg-section__title .store-icon { color: #1a73b2; }
-.cfg-section__hint { color: #5b6880; font-size: .85rem; margin: 0 0 .85rem; }
-.cfg-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .6rem; }
+.cfg-section__hint { color: #5b6880; font-size: .9rem; margin: 0 0 1.1rem; }
+.cfg-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
 
 /* Selectable option cards (checkbox/radio hidden, card is the control) */
 .cfg-option { display: block; position: relative; cursor: pointer; }
@@ -943,7 +972,7 @@
     background: #ffffff;
     border: 1px solid #e3e9f1;
     border-radius: 10px;
-    padding: .7rem .85rem;
+    padding: 1.05rem 1.1rem;
     transition: border-color .12s ease, background .12s ease, box-shadow .12s ease;
 }
 .cfg-option:hover .cfg-option__box { border-color: #9cc6e6; }
@@ -998,21 +1027,19 @@
     background: #ffffff;
     border: 1px solid #e3e9f1;
     border-radius: 12px;
-    padding: 1rem 1.15rem 1.15rem;
+    padding: 1.5rem;
 }
 .cfg-aside-block__title {
     display: flex;
     align-items: center;
     gap: .5rem;
-    font-size: .8rem;
+    font-size: 1.02rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    color: #4a5872;
-    margin: 0 0 .35rem;
+    color: #14213a;
+    margin: 0 0 .6rem;
 }
 .cfg-aside-block__title .store-icon { color: #1a73b2; }
-.cfg-aside-block__hint { color: #5b6880; font-size: .8rem; margin: 0 0 .7rem; }
+.cfg-aside-block__hint { color: #5b6880; font-size: .88rem; line-height: 1.55; margin: 0 0 1rem; }
 .cfg-aside-block--auto { background: #fffdf4; border-color: #f3dfa0; }
 .cfg-aside-block--auto .cfg-aside-block__title .store-icon { color: #b98a00; }
 
@@ -1033,8 +1060,8 @@
 .store-howto {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
-    margin: 1.6rem 0 2.4rem;
+    gap: 1.5rem;
+    margin: 0 0 3.5rem;
     /* An <ol>: drop the browser's list indent so the steps line up with the
        hero text and the side box. */
     padding-left: 0;
@@ -1043,11 +1070,11 @@
 .store-howto__step {
     display: grid;
     grid-template-columns: 44px minmax(0, 1fr);
-    gap: 1rem;
+    gap: 1.25rem;
     background: #fff;
     border: 1px solid #dbe4ef;
-    border-radius: 12px;
-    padding: 1.15rem 1.3rem;
+    border-radius: 14px;
+    padding: 1.75rem;
 }
 .store-howto__num {
     display: inline-flex;
@@ -1062,8 +1089,8 @@
     font-weight: 800;
 }
 .store-howto__title {
-    margin: .35rem 0 .3rem;
-    font-size: 1.05rem;
+    margin: .4rem 0 .7rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: #14213a;
     display: flex;
@@ -1071,23 +1098,73 @@
     gap: .5rem;
 }
 .store-howto__title .store-icon { color: #1a73b2; }
-.store-howto__text { margin: 0; color: #4a5872; font-size: .93rem; line-height: 1.6; }
-.store-howto__step .store-terminal { margin-top: .7rem; }
+.store-howto__text { margin: 0; color: #4a5872; font-size: .97rem; line-height: 1.7; }
+.store-howto__step .store-terminal { margin-top: 1.15rem; }
 
-/* A product's README: the section titles of the sheet, and prose that keeps
-   its commands readable. */
-.store-readme { color: #2a3448; font-size: .95rem; line-height: 1.65; }
+/* A product's page: the README in a card of its own, then the features. Three
+   sizes of title, and the space above each says how big the change is: a part
+   (h2, with a rule), a step (h3), and the text and commands of that step. */
+.store-readme {
+    padding: 2rem 2.25rem 2.25rem;
+    background: #ffffff;
+    border: 1px solid #dbe4ef;
+    border-radius: 14px;
+    color: #2a3448;
+    font-size: 1rem;
+    line-height: 1.7;
+}
 .store-readme > :first-child { margin-top: 0; }
-.store-readme h2 { margin: 2.2rem 0 .7rem; font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; color: #14213a; }
-.store-readme p { margin: 1rem 0 .6rem; }
-.store-readme pre { margin: 0 0 1rem; padding: .8rem .95rem; background: #f4f7fb; border: 1px solid #dbe4ef; border-radius: 9px; font-size: .84rem; line-height: 1.6; }
-.store-readme table { width: 100%; margin: .6rem 0 1.2rem; }
+.store-readme > :last-child { margin-bottom: 0; }
+.store-readme > p:first-child { font-size: 1.1rem; }
+.store-readme h2 {
+    margin: 3rem 0 1rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid #dbe4ef;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    color: #14213a;
+}
+.store-readme h3 { margin: 2.25rem 0 .5rem; font-size: 1.12rem; font-weight: 700; line-height: 1.4; color: #1a5f93; }
+.store-readme h4 { margin: 1.75rem 0 .5rem; font-size: 1rem; font-weight: 700; color: #14213a; }
+.store-readme p { margin: 0 0 1rem; }
+.store-readme ul,
+.store-readme ol { margin: 0 0 1.25rem; padding-left: 1.4rem; }
+.store-readme li + li { margin-top: .4rem; }
+.store-readme pre { margin: 0 0 1.25rem; padding: 1rem 1.15rem; background: #f4f7fb; border: 1px solid #dbe4ef; border-radius: 10px; font-size: .86rem; line-height: 1.75; }
+.store-readme :not(pre) > code { padding: .1rem .35rem; background: #eef4fa; border-radius: 5px; color: #1b4a72; font-size: .88em; }
+.store-readme + .store-section { margin-top: 3rem; }
+.store-section__title--block { margin-bottom: 1.1rem; font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; text-transform: none; color: #14213a; }
+@media (max-width: 640px) {
+    .store-readme { padding: 1.35rem 1.1rem 1.5rem; }
+    .store-readme h2 { margin-top: 2.25rem; padding-top: 1.75rem; font-size: 1.35rem; }
+    .store-section__title--block { font-size: 1.35rem; }
+}
+/* The same box and lines as the sheet's own tables (.store-table). */
+.store-readme table {
+    display: table;
+    width: 100%;
+    margin: 1.25rem 0 1.75rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border: 1px solid #dbe4ef;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: .9rem;
+}
+.store-readme th,
+.store-readme td { padding: .85rem 1.1rem; text-align: left; vertical-align: top; color: #2a3448; border-top: 1px solid #dbe4ef; }
+.store-readme td + td,
+.store-readme th + th { border-left: 1px solid #dbe4ef; }
+.store-readme thead th { border-top: 0; background: #f4f7fb; color: #4a5872; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 980px) {
     /* minmax(0, 1fr), not 1fr: a bare 1fr track is never narrower than its
        widest content, and one long command made a 390px phone 790px wide. */
-    .store-cols, .cfg-cols { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .store-cols, .cfg-cols { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
     .store-side, .cfg-panel { position: static; }
     /* A feature sheet in one column puts the Install box first, where a
        reader looks for it, and the facts card after the sections. The side
@@ -1099,8 +1176,8 @@
 }
 @media (max-width: 560px) {
     /* A short hero: the results start on the first screen of a phone. */
-    .store-hero { padding-block: 1.6rem 1.4rem; }
-    .store-hero--slim { padding-block: 1.25rem 1.15rem; }
+    .store-hero { padding-block: 2.25rem 2.25rem; }
+    .store-hero--slim { padding-block: 2rem 2rem; }
     .store-hero__title { font-size: 1.6rem; }
     .store-hero--searching .store-hero__title { font-size: 1.25rem; margin-bottom: .75rem; }
     .store-hero__subtitle { font-size: .98rem; line-height: 1.5; margin-bottom: 1.1rem; }
@@ -1133,7 +1210,7 @@
     .store-chip { min-height: 40px; padding-inline: 1rem; }
     .store-resultline { margin: .4rem 0 .9rem; }
     /* The monogram stays beside the name, smaller. */
-    .store-detail-head { gap: .9rem; padding: 1.1rem 0 1.25rem; }
+    .store-detail-head { gap: .9rem; padding: 1.5rem 0 1.75rem; }
     .store-detail-head .store-mono--lg { width: 52px; height: 52px; font-size: 1.45rem; border-radius: 12px; }
     /* The label above its values, so route and hook chips get the full
        width instead of about 200px. */
@@ -1162,7 +1239,7 @@
     .store-howto__step > div > .store-howto__title { grid-column: 2; align-self: center; margin: 0; }
     .store-howto__num { width: 28px; height: 28px; font-size: .85rem; }
     .store-howto__step .store-terminal { margin-top: .3rem; }
-    .store-panel { padding: 1rem; }
+    .store-panel { padding: 1.35rem 1.2rem; }
     /* A command's Copy button is its icon alone, so the command keeps the
        width (the button still names itself to a screen reader). */
     .store-cmdlist .store-copy span {
@@ -1178,12 +1255,12 @@
 
 
 /* Product lines: full-width rows with collapsible blocks */
-.store-spl-list { display: flex; flex-direction: column; gap: 1.1rem; margin: 1.6rem 0 3rem; }
+.store-spl-list { display: flex; flex-direction: column; gap: 2rem; margin: 3rem 0 5.5rem; }
 .store-spl-row {
     background: #ffffff;
     border: 1px solid #e3e9f1;
     border-radius: 14px;
-    padding: 1.25rem 1.4rem;
+    padding: 1.9rem 2rem 1rem;
     box-shadow: 0 6px 20px rgba(10, 15, 26, .04);
 }
 .store-spl-row__head {
@@ -1192,14 +1269,14 @@
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-bottom: .85rem;
+    margin-bottom: 1.5rem;
 }
 .store-spl-row__title { display: flex; align-items: flex-start; gap: .75rem; }
 .store-spl-row__title > .store-icon { color: #1a73b2; margin-top: .2rem; flex-shrink: 0; }
 .store-spl-row__name { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; margin: 0; }
 .store-spl-row__name a { color: inherit; text-decoration: none; }
 .store-spl-row__name a:hover { color: #1a73b2; text-decoration: underline; }
-.store-spl-row__desc { color: #61708a; font-size: .92rem; margin: .25rem 0 0; max-width: 62ch; }
+.store-spl-row__desc { color: #61708a; font-size: .96rem; line-height: 1.65; margin: .5rem 0 0; max-width: 62ch; }
 .store-spl-row__cta {
     flex-shrink: 0;
     display: inline-flex;
@@ -1211,7 +1288,7 @@
     display: flex;
     align-items: center;
     gap: .55rem;
-    padding: .7rem .2rem;
+    padding: 1.05rem .2rem;
     cursor: pointer;
     list-style: none;
     font-size: .84rem;
@@ -1223,7 +1300,7 @@
 .store-fold__summary > .store-icon:first-child { width: .95rem; height: .95rem; color: #1a73b2; }
 .store-fold__summary > .store-icon:last-child { margin-left: auto; color: #5b6880; transition: transform .15s ease; }
 .store-fold[open] .store-fold__summary > .store-icon:last-child { transform: rotate(180deg); }
-.store-fold__label { text-transform: uppercase; letter-spacing: .07em; }
+.store-fold__label { font-size: .95rem; }
 .store-fold__label--mandatory { color: #1a7f4e; }
 .store-fold__label--alt { color: #8a6a00; }
 .store-fold__hint { font-weight: 500; color: #5b6880; font-size: .8rem; text-transform: none; letter-spacing: 0; }
@@ -1235,21 +1312,21 @@
     border-radius: 999px;
     padding: .1rem .55rem;
 }
-.store-fold__body { padding: .1rem .2rem .9rem; }
+.store-fold__body { padding: .25rem .2rem 1.5rem; }
 /* A line's rules, "signup needs auth", in as many columns as fit. */
 .store-rules {
     list-style: none;
     margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: .45rem 1rem;
+    gap: .8rem 1.25rem;
 }
 .store-rule { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; color: #4a5872; font-size: .84rem; }
 .store-rule__verb { color: #5b6880; }
 @media (max-width: 560px) {
     /* One left edge for the name, the description, the button and the
        blocks: the icon goes, the button takes the width. */
-    .store-spl-row { padding: 1.1rem 1rem; }
+    .store-spl-row { padding: 1.4rem 1.2rem .6rem; }
     .store-spl-row__title > .store-icon { display: none; }
     .store-spl-row__cta { width: 100%; justify-content: center; }
     /* The hint takes a line of its own under the label, and the count
@@ -1371,8 +1448,8 @@ body.cms-public { padding-top: 0 !important; }
    is a centred card, like the rest of the storefront. */
 .cms-public .form-page {
     max-width: 28rem;
-    margin: 2.5rem auto 3.5rem;
-    padding: 1.75rem 1.75rem 1.5rem;
+    margin: 4rem auto 6rem;
+    padding: 2.5rem;
     background: #ffffff;
     border: 1px solid #e3e9f1;
     border-radius: 14px;
@@ -1382,18 +1459,19 @@ body.cms-public { padding-top: 0 !important; }
     font-size: 1.6rem;
     font-weight: 800;
     letter-spacing: -.02em;
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.75rem;
 }
 .cms-public .form-page .form-control { background: #ffffff; border-color: #cfd8e6; }
 /* The submit is an <input>, which does not inherit the page font. */
 .cms-public .form-page .btn-primary { width: 100%; margin: .25rem 0 .5rem; font: inherit; font-weight: 600; }
+.cms-public .form-page .splent-reveal { margin: .5rem 0 0; padding: .2rem 0; border: 0; background: none; box-shadow: none; color: #1a5f93; font-size: .88rem; font-weight: 600; }
 .cms-public .form-page .form-error { color: #b3261e; }
 .cms-public .form-page .mt-3 { margin-top: 1rem; color: #4a5872; font-size: .92rem; }
 .cms-public .alert-danger { background: #fdeeee; border-color: #f3c4c4; border-left-color: #b3261e; color: #8c2626; }
 .cms-public .alert-warning { background: #fff7e0; border-color: #f3dfa0; border-left-color: #b98a00; color: #6b5310; }
 .cms-public .alert-success { background: #e9f7f1; border-color: #bfe7d3; border-left-color: #1a7f4e; color: #17603e; }
 @media (max-width: 560px) {
-    .cms-public .form-page { margin: 1.5rem auto 2.5rem; padding: 1.25rem 1.1rem; }
+    .cms-public .form-page { margin: 2rem auto 3.5rem; padding: 1.75rem 1.35rem; }
 }
 
 /* Feature chips for model features not published in the index: no detail
@@ -1426,10 +1504,12 @@ body.cms-public { padding-top: 0 !important; }
    <product>_db_deploy on one line, and only a value longer than that (a URL)
    breaks, inside the cell, so the table never spills out of its column. */
 @media (min-width: 561px) {
-  .store-table__default { width: 20rem; max-width: none; }
+  .store-table__default { width: 9rem; max-width: none; }
   .store-table__default .store-code { max-width: 100%; overflow-wrap: anywhere; word-break: normal; }
 }
-
+@media (min-width: 1240px) {
+  .store-table__default { width: 14rem; }
+}
 /* ── Product lines and configurator ── */
 /* The page of one product line (spl_registry) and the configurator's option
    cards and phone status bar. Everything in this block belongs to those two
@@ -1440,7 +1520,7 @@ body.cms-public { padding-top: 0 !important; }
    puts it on the right, like a feature sheet. */
 .splreg .splreg-cols { padding: 0; }
 .splreg-main { min-width: 0; }
-.splreg-main > .store-section { margin-bottom: 2.5rem; }
+.splreg-main > .store-section { margin-bottom: 3.5rem; }
 .splreg-main > .store-section:last-child { margin-bottom: 0; }
 @media (min-width: 981px) {
     .splreg-cols > .splreg-side { order: 2; }
@@ -1801,7 +1881,7 @@ html[data-theme="dark"] .store-theme .icon-sun { display: block; }
 :where(html[data-theme="dark"]) .store-detail-head__org { color: #9fadc6; }
 :where(html[data-theme="dark"]) .store-detail-head__org a { color: #9fadc6; }
 :where(html[data-theme="dark"]) .store-detail-head__org a:hover { color: #9cc6e6; }
-:where(html[data-theme="dark"]) .store-section__title { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .store-section__title { color: #f1f5fc; }
 :where(html[data-theme="dark"]) .store-section__title .store-icon { color: #9cc6e6; }
 :where(html[data-theme="dark"]) .store-about { color: #d5dded; }
 :where(html[data-theme="dark"]) .store-section__note { color: #9fadc6; }
@@ -1831,7 +1911,7 @@ html[data-theme="dark"] .store-theme .icon-sun { display: block; }
 :where(html[data-theme="dark"]) .store-lines__note { color: #9fadc6; }
 :where(html[data-theme="dark"]) .store-panel { background: #0f1623; border: 1px solid #2a3448; }
 :where(html[data-theme="dark"]) .store-install { background: #0f1623; border: 1px solid #2a3448; box-shadow: 0 6px 20px rgba(10, 15, 26, .05); }
-:where(html[data-theme="dark"]) .store-install__title { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .store-install__title { color: #f1f5fc; }
 :where(html[data-theme="dark"]) .store-install__title .store-icon { color: #9cc6e6; }
 :where(html[data-theme="dark"]) .store-terminal { background: #151d2c; border: 1px solid #2a3448; }
 :where(html[data-theme="dark"]) .store-terminal__prompt { color: #9cc6e6; }
@@ -1887,7 +1967,7 @@ html[data-theme="dark"] .store-theme .icon-sun { display: block; }
 :where(html[data-theme="dark"]) .cfg-status--invalid { background: #3a1a1c; border-color: #6a2d30; color: #f5a3a3; }
 :where(html[data-theme="dark"]) .cfg-status--error { background: #2b2410; border-color: #5c4a16; color: #f0cf6a; }
 :where(html[data-theme="dark"]) .cfg-aside-block { background: #0f1623; border: 1px solid #2a3448; }
-:where(html[data-theme="dark"]) .cfg-aside-block__title { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .cfg-aside-block__title { color: #f1f5fc; }
 :where(html[data-theme="dark"]) .cfg-aside-block__title .store-icon { color: #9cc6e6; }
 :where(html[data-theme="dark"]) .cfg-aside-block__hint { color: #9fadc6; }
 :where(html[data-theme="dark"]) .cfg-aside-block--auto { background: #2b2410; border-color: #5c4a16; }
@@ -1981,6 +2061,22 @@ html[data-theme="dark"] .splreg-flag--external { border-color: #46536c; }
 html[data-theme="dark"] .splreg-tree__list--group > .splreg-node { border-top-color: #2a3448; }
 
 /* A product's README. */
-:where(html[data-theme="dark"]) .store-readme { color: #d5dded; }
-:where(html[data-theme="dark"]) .store-readme h2 { color: #f1f5fc; }
+:where(html[data-theme="dark"]) .store-readme { background: #0f1623; border-color: #2a3448; color: #d5dded; }
+:where(html[data-theme="dark"]) .store-readme h2 { border-color: #2a3448; color: #f1f5fc; }
+:where(html[data-theme="dark"]) .store-readme h4,
+:where(html[data-theme="dark"]) .store-section__title--block { color: #f1f5fc; }
 :where(html[data-theme="dark"]) .store-readme pre { background: #161d2e; border-color: #2a3550; }
+:where(html[data-theme="dark"]) .store-readme h3 { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-readme :not(pre) > code { background: #14304a; color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-readme table { background: #0f1623; border-color: #33405a; }
+:where(html[data-theme="dark"]) .store-readme th,
+:where(html[data-theme="dark"]) .store-readme td { color: #d5dded; border-color: #33405a; }
+:where(html[data-theme="dark"]) .store-readme thead th { background: #161d2e; color: #b4c0d6; }
+:where(html[data-theme="dark"]) .cms-public .form-page .splent-reveal { color: #9cc6e6; }
+/* The configurator writes this note's colour in its own page, for light. */
+html[data-theme="dark"] .cfg-option .cfg-option__note { color: #e9d489; }
+html[data-theme="dark"] .cfg-option--locked .cfg-option__note { color: #7fd6a8; }
+html[data-theme="dark"] .cfg-option--off .cfg-option__note { color: #f5a3a3; }
+html[data-theme="dark"] .cfg-option--off .cfg-option__box { background: #151d2c; border-color: #2a3448; }
+html[data-theme="dark"] .cfg-option--required .cfg-option__input + .cfg-option__box { background: #2b2410; border-color: #8a6a00; }
+html[data-theme="dark"] .cfg-field__notice { background: #2b2410; border-color: #6b5310; color: #e9d489; }
