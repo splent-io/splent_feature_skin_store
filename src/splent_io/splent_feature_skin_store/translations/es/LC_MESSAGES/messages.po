@@ -47,3 +47,5 @@ msgstr "Cuenta"
 msgid "Account menu"
 msgstr "Menú de la cuenta"
 
+msgid "Toggle color theme"
+msgstr "Cambiar entre claro y oscuro"

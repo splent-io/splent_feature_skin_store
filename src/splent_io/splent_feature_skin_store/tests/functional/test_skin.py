@@ -152,3 +152,16 @@ def test_an_administrator_also_reaches_the_panel(test_client, monkeypatch):
     if "admin.dashboard" in test_client.application.view_functions:
         assert ">Admin panel</a>" in html
     assert html.count(">Log out</a>") == 1
+
+
+def test_the_theme_is_set_in_head_and_switched_from_the_header(test_client):
+    """The script runs before the body, so a page never paints in the other
+    theme first, and the button it listens to is in the header."""
+    html, css = _skin_css(test_client)
+    head, body = html.split("</head>", 1)
+    match = re.search(r'<script src="([^"]*splent-theme\.js[^"]*)"></script>', head)
+    assert match, "the theme script must load in <head>, without defer"
+    assert test_client.get(match.group(1)).status_code == 200
+    header = body.split("</header>", 1)[0]
+    assert header.count("data-theme-toggle") == 1
+    assert 'html[data-theme="dark"]' in css

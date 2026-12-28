@@ -17,10 +17,145 @@
 /* Keeps a link's closing icon on the line of its last word. */
 .store-nowrap { white-space: nowrap; }
 
-/* ── Shell: header light + footer ink ───────────────────────────────────── */
-.cms-public .site-header { background: rgba(255, 255, 255, .92); }
-.cms-public .site-brand__name { letter-spacing: -.01em; }
-.cms-public .site-nav a { font-size: .95rem; }
+/* ── Shell: the SPLENT bar + footer ink ─────────────────────────────────────
+   The header is the bar splent.io and docs.splent.io draw with
+   assets/css/splent-topbar.css: same measures, colours and order. Change the
+   three together. The selectors are the theme's own, so its markup, its menu
+   script and its translations stay as they are. */
+.cms-public .site-header {
+    padding: 12px 16px;
+    border: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    pointer-events: none;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+.cms-public .site-header__inner {
+    position: relative;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 20px;
+    width: 100%;
+    max-width: 1180px;
+    height: 52px;
+    min-height: 0;
+    padding: 0 8px 0 18px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 9999px;
+    background: rgba(10, 15, 26, .92);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    backdrop-filter: saturate(140%) blur(14px);
+    box-shadow: 0 10px 40px -15px rgba(0, 0, 0, .45);
+    pointer-events: auto;
+}
+.cms-public .site-brand { flex: 0 0 auto; }
+.cms-public .site-brand__name { color: #ffffff; letter-spacing: -.01em; }
+.cms-public .site-nav { flex: 1 1 auto; gap: 4px; }
+.cms-public .site-nav > a:not(.store-auth-link):not(.splent-source) {
+    padding: 6px 12px;
+    border-radius: 9999px;
+    color: #c6d0e2;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.cms-public .site-nav > a:not(.store-auth-link):not(.splent-source):hover {
+    background: rgba(255, 255, 255, .08);
+    color: #ffffff;
+}
+.cms-public .site-nav > a.is-active:not(.store-auth-link):not(.splent-source) {
+    background: rgba(255, 255, 255, .12);
+    color: #ffffff;
+}
+.cms-public .site-nav .lang-switch { margin-left: auto; }
+.cms-public .site-nav .lang-switch__opt { color: #c6d0e2; font-size: 12px; }
+.cms-public .site-nav .lang-switch__opt:hover { color: #ffffff; }
+.cms-public .site-nav .lang-switch__opt.is-active {
+    background: rgba(255, 255, 255, .12);
+    color: #ffffff;
+}
+.cms-public .site-nav .splent-source {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    margin-left: 4px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #0a0f1a;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.cms-public .site-nav .splent-source:hover { background: #cfe3f3; color: #0a0f1a; }
+.cms-public .site-header a:focus-visible,
+.cms-public .site-header button:focus-visible { outline: 2px solid #fece3e; outline-offset: 2px; }
+
+/* A page that opens with the dark hero lets it run under the bar, as the
+   landing does. */
+.site-header + .store-hero { margin-top: -76px; border-top: 76px solid transparent; background-clip: border-box; background-origin: border-box; }
+
+@media (max-width: 1023.98px) {
+    .cms-public .site-nav-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 34px;
+        height: 34px;
+        margin-left: auto;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 9999px;
+        background: transparent;
+        cursor: pointer;
+    }
+    .cms-public .site-nav-toggle span {
+        display: block;
+        width: 14px;
+        height: 2px;
+        margin: 0;
+        border-radius: 2px;
+        background: #c6d0e2;
+        transition: transform .2s ease, opacity .2s ease;
+    }
+    .cms-public .site-nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .cms-public .site-nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .cms-public .site-nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .cms-public .site-nav {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        max-height: calc(100vh - 88px);
+        padding: 8px;
+        overflow-y: auto;
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 24px;
+        background: #0a0f1a;
+        box-shadow: 0 20px 50px -15px rgba(0, 0, 0, .6);
+    }
+    .cms-public .site-nav.is-open { display: flex; }
+    .cms-public .site-nav > * + * { border-top: 0; }
+    .cms-public .site-nav > a:not(.store-auth-link):not(.splent-source) {
+        display: block;
+        min-height: 0;
+        padding: 11px 16px;
+        font-size: 15px;
+    }
+    .cms-public .site-nav .lang-switch { margin: 0; padding: 8px 12px; }
+    .cms-public .site-nav .splent-source { justify-content: center; height: 44px; margin: 4px 0 0; }
+}
 
 .cms-public .site-footer { background: #0a0f1a; border-top: 1px solid #1c2538; }
 .cms-public .site-footer__name { color: #ffffff; }
@@ -118,7 +253,7 @@
     font-size: .92rem;
 }
 .store-hero__stats strong { color: #ffffff; font-weight: 700; }
-.store-hero__stats .store-dot { color: #2a3448; }
+.store-hero__stats .store-dot { color: #9daac4; }
 .store-hero__statlink { color: inherit; }
 .store-hero__statlink:hover { color: #ffffff; }
 
@@ -1137,33 +1272,33 @@ body.cms-public { padding-top: 0 !important; }
    layout.nav.end hook): a Log in pill, or an Account menu built on the
    theme's nav dropdown (.site-nav__group, opened by hover, focus or the
    caret). */
-.site-nav .store-auth-link {
-    margin-left: 1rem;
+.cms-public .site-nav .store-auth-link {
+    margin-left: 8px;
     padding: .3rem .85rem;
-    border: 1px solid #cfe3f3;
+    border: 1px solid rgba(255, 255, 255, .16);
     border-radius: 999px;
-    color: #105b99;
+    color: #ffffff;
     font-size: .85rem;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
 }
-.site-nav .store-auth-link:hover { background: #eaf3fb; text-decoration: none; }
+.site-nav .store-auth-link:hover { background: rgba(255, 255, 255, .08); text-decoration: none; }
 .site-nav .store-account {
-    margin-left: 1rem;
+    margin-left: 8px;
     padding: .15rem .3rem .15rem .85rem;
-    border: 1px solid #cfe3f3;
+    border: 1px solid rgba(255, 255, 255, .16);
     border-radius: 999px;
 }
 .site-nav .store-account:hover,
-.site-nav .store-account:focus-within { background: #eaf3fb; }
+.site-nav .store-account:focus-within { background: rgba(255, 255, 255, .08); }
 .cms-public .site-nav .store-account__link {
-    color: #105b99;
+    color: #ffffff;
     font-size: .85rem;
     font-weight: 600;
     white-space: nowrap;
 }
-.site-nav .store-account .site-nav__caret { color: #105b99; }
+.site-nav .store-account .site-nav__caret { color: #ffffff; }
 .site-nav .store-account__menu {
     left: auto;
     right: 0;
@@ -1191,7 +1326,7 @@ body.cms-public { padding-top: 0 !important; }
     white-space: nowrap;
 }
 .store-account__out { margin-top: .3rem; padding-top: .3rem; border-top: 1px solid #eef2f8; }
-@media (max-width: 820px) {
+@media (max-width: 1023.98px) {
     /* In the stacked mobile menu Log in closes the list as a full-width
        button, and the Account entry is a plain row like the others, its
        links following it. */
@@ -1207,13 +1342,17 @@ body.cms-public { padding-top: 0 !important; }
         margin-left: 0;
         padding: 0;
         border: 0;
-        border-top: 1px solid var(--brand-border, #e3e9f1);
         border-radius: 0;
     }
     .site-nav .store-account:hover,
     .site-nav .store-account:focus-within { background: transparent; }
     .site-nav .store-account__menu::before { display: none; }
-    .store-account__who { padding: .3rem 0; margin: 0; border: 0; }
+    .site-nav .store-account { flex-direction: column; align-items: stretch; }
+    .cms-public .site-nav .store-account__link,
+    .cms-public .site-nav .store-account__menu li a { display: block; padding: 11px 16px; color: #c6d0e2; font-size: 15px; }
+    .site-nav .store-account .site-nav__caret { display: none; }
+    .site-nav .store-account__menu { display: block; position: static; min-width: 0; margin: 0; padding: 0; border: 0; box-shadow: none; background: transparent; }
+    .store-account__who { color: #8b98b3; padding: .3rem 16px; margin: 0; border: 0; }
     .store-account__out { margin: 0; padding: 0; border: 0; }
 }
 
@@ -1568,3 +1707,266 @@ a.splreg-feature__name:hover { color: #0b4378; text-decoration: underline; }
     #cfg-commands-section .store-terminal { padding-inline: .7rem .6rem; }
     #cfg-commands { font-size: .74rem; }
 }
+
+/* Big enough to tap (24px, WCAG 2.5.8). */
+.breadcrumb-link, .store-hero__statlink { display: inline-block; padding-block: 3px; }
+.cms-public .form-check-input { width: 18px; height: 18px; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DARK THEME
+   assets/js/splent-theme.js sets data-theme on <html>, the reader's choice
+   shared with splent.io and docs.splent.io. The tokens below turn whatever
+   the theme and the features draw with them; the rules after them turn the
+   colours this file writes itself. The bar, the hero, the terminals and the
+   footer are dark in both themes and are not repeated here.
+   ══════════════════════════════════════════════════════════════════════════ */
+html { color-scheme: light; }
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --brand-primary: #62a3d4;
+    --brand-primary-contrast: #0a0f1a;
+    --brand-bg: #0a0f1a;
+    --brand-surface: #151d2c;
+    --brand-text: #d5dded;
+    --brand-heading: #f3f6fb;
+    --brand-muted: #9fadc6;
+    --brand-border: #2a3448;
+}
+html[data-theme="dark"] .cms-public .btn-primary { background: #1a73b2; color: #ffffff; }
+html[data-theme="dark"] .cms-public .btn-primary:hover { background: #105b99; }
+.cms-public .site-nav .store-theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 9999px;
+    background: transparent;
+    color: #c6d0e2;
+    cursor: pointer;
+}
+/* The language switcher, where the product has one, already pushes right. */
+.cms-public .site-nav .lang-switch ~ .store-theme { margin-left: 4px; }
+.cms-public .site-nav .store-theme:hover { background: rgba(255, 255, 255, .08); color: #ffffff; }
+@media (max-width: 1023.98px) {
+    /* On the language row of the stacked menu, at its right. */
+    .cms-public .site-nav .store-theme { align-self: flex-end; width: 40px; height: 40px; margin: 4px 8px 4px auto; }
+    .cms-public .site-nav .lang-switch ~ .store-theme { margin: -44px 8px 4px auto; }
+}
+.store-theme .icon-sun, html[data-theme="dark"] .store-theme .icon-moon { display: none; }
+html[data-theme="dark"] .store-theme .icon-sun { display: block; }
+
+:where(html[data-theme="dark"]) .store-search { background: #0f1623; box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
+:where(html[data-theme="dark"]) .store-search__input { border: 0; outline: none; background: transparent; color: #f3f6fb; }
+:where(html[data-theme="dark"]) .store-search__input::placeholder { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-hero__stats .store-dot { color: #d5dded; }
+:where(html[data-theme="dark"]) .store-chiprow__label { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-chip { border: 1px solid #2a3448; background: #0f1623; color: #d5dded; text-decoration: none; }
+:where(html[data-theme="dark"]) .store-chip:hover { border-color: #33628c; background: #14304a; text-decoration: none; }
+:where(html[data-theme="dark"]) .store-chip.is-active { background: #1a73b2; border-color: #1a73b2; color: #ffffff; }
+:where(html[data-theme="dark"]) .store-chip--amber { background: #2b2410; border-color: #5c4a16; color: #f0cf6a; }
+:where(html[data-theme="dark"]) .store-resultline { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-card { background: #0f1623; border: 1px solid #2a3448; color: inherit; text-decoration: none; }
+:where(html[data-theme="dark"]) .store-card:hover { text-decoration: none; color: inherit; border-color: #33628c; box-shadow: 0 12px 30px rgba(10, 15, 26, .08); }
+:where(html[data-theme="dark"]) .store-card__name { color: #f3f6fb; }
+:where(html[data-theme="dark"]) .store-card__desc { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-card__meta { color: #9fadc6; border-top: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-meta-item--ok { color: #7fd6a8; }
+:where(html[data-theme="dark"]) .store-mono { background: #14304a; border: 1px solid #23476a; color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-pill { color: #9cc6e6; background: #14304a; border: 1px solid #23476a; }
+:where(html[data-theme="dark"]) .store-badge { background: #1c2538; color: #b4c0d6; }
+:where(html[data-theme="dark"]) .store-badge--full { background: #14304a; color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-badge--light { background: #12301f; color: #7fd6a8; }
+:where(html[data-theme="dark"]) .store-badge--config { background: #2b2410; color: #f0cf6a; }
+:where(html[data-theme="dark"]) .store-badge--env { background: #10333a; color: #8fd8e2; }
+:where(html[data-theme="dark"]) .store-badge--required { background: #3a1a1c; color: #f5a3a3; }
+:where(html[data-theme="dark"]) .store-empty { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-empty .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-crumbs { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-crumbs a { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-crumbs a:hover { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-detail-head { border-bottom: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-detail-head__org { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-detail-head__org a { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-detail-head__org a:hover { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-section__title { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .store-section__title .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-about { color: #d5dded; }
+:where(html[data-theme="dark"]) .store-section__note { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-contract { border: 1px solid #2a3448; background: #0f1623; }
+:where(html[data-theme="dark"]) .store-contract-row { border-top: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-contract-row:first-child { border-top: 0; }
+:where(html[data-theme="dark"]) .store-contract-row__label { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-contract-row--bare { border-top: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-contract-row--bare:first-of-type { border-top: 0; }
+:where(html[data-theme="dark"]) .store-code { color: #9cc6e6; background: #151d2c; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-chip-link { border: 1px solid #23476a; background: #14304a; color: #9cc6e6; text-decoration: none; }
+:where(html[data-theme="dark"]) .store-chip-link:hover { background: #1d4467; text-decoration: none; color: #082f57; }
+:where(html[data-theme="dark"]) .store-plain { color: #d5dded; }
+:where(html[data-theme="dark"]) .store-pair { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .store-cmdlist__help { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .store-table { border-spacing: 0; background: #0f1623; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-table th,
+:where(html[data-theme="dark"]) .store-table td { border-top: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-table thead th { border-top: 0; color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-table__help { color: #d5dded; }
+:where(html[data-theme="dark"]) .store-table__must { color: #f5a3a3; }
+:where(html[data-theme="dark"]) .store-port__host { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-lines { background: #0f1623; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-lines__item { border-top: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-lines__item:first-child { border-top: 0; }
+:where(html[data-theme="dark"]) .store-lines__name { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-lines__note { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-panel { background: #0f1623; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-install { background: #0f1623; border: 1px solid #2a3448; box-shadow: 0 6px 20px rgba(10, 15, 26, .05); }
+:where(html[data-theme="dark"]) .store-install__title { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .store-install__title .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-terminal { background: #151d2c; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-terminal__prompt { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-copy { border: 1px solid transparent; background: transparent; color: #b4c0d6; }
+:where(html[data-theme="dark"]) .store-copy:hover { color: #9cc6e6; background: #14304a; border-color: #23476a; }
+:where(html[data-theme="dark"]) .store-copy.is-copied { color: #7fd6a8; background: #12301f; border-color: #1f5a3d; }
+:where(html[data-theme="dark"]) .store-install__hint { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-install__env { background: #10333a; color: #8fd8e2; }
+:where(html[data-theme="dark"]) .store-meta-card { background: #0f1623; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-meta-row { border-top: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-meta-row:first-child { border-top: 0; }
+:where(html[data-theme="dark"]) .store-meta-row__label { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-meta-row__value { color: #d5dded; }
+:where(html[data-theme="dark"]) .store-ok { color: #7fd6a8; }
+:where(html[data-theme="dark"]) .store-muted { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-warn { color: #f0cf6a; }
+:where(html[data-theme="dark"]) .store-meta-row__value a.store-tag { border: 1px solid #5c4a16; background: #2b2410; color: #f0cf6a; text-decoration: none; }
+:where(html[data-theme="dark"]) .store-meta-row__value a.store-tag:hover { background: #fdecb5; color: #4f3d0b; }
+:where(html[data-theme="dark"]) .store-alert { border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-alert--warn { background: #2b2410; border-color: #5c4a16; color: #f0cf6a; }
+:where(html[data-theme="dark"]) .store-alert--warn .store-icon { color: #f0cf6a; }
+:where(html[data-theme="dark"]) .store-spl-card { background: #0f1623; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-spl-card__desc { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-spl-block__label { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-spl-block__label--mandatory .store-icon { color: #7fd6a8; }
+:where(html[data-theme="dark"]) .store-spl-block__label--alt .store-icon { color: #f0cf6a; }
+:where(html[data-theme="dark"]) .store-spl-block__label--optional .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-spl-group { border: 1px dashed #23476a; background: #151d2c; }
+:where(html[data-theme="dark"]) .store-spl-group__name { color: #d5dded; }
+:where(html[data-theme="dark"]) .store-spl-group__kind { color: #9fadc6; }
+:where(html[data-theme="dark"]) .cfg-spl-card { background: #0f1623; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .cfg-spl-card:hover { border-color: #33628c; box-shadow: 0 12px 30px rgba(10, 15, 26, .08); }
+:where(html[data-theme="dark"]) .cfg-spl-card__desc { color: #9fadc6; }
+:where(html[data-theme="dark"]) .cfg-spl-card__count { color: #9fadc6; }
+:where(html[data-theme="dark"]) .cfg-field__label { color: #f3f6fb; }
+:where(html[data-theme="dark"]) .cfg-field__input { color: #f3f6fb; background: #0f1623; border: 1px solid #2a3448; outline: none; }
+:where(html[data-theme="dark"]) .cfg-field__input:focus { border-color: #1a73b2; box-shadow: 0 0 0 3px rgba(26, 115, 178, .15); }
+:where(html[data-theme="dark"]) .cfg-field__help { color: #9fadc6; }
+:where(html[data-theme="dark"]) .cfg-section__title .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .cfg-section__hint { color: #9fadc6; }
+:where(html[data-theme="dark"]) .cfg-option__box { background: #0f1623; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .cfg-option:hover .cfg-option__box { border-color: #33628c; }
+:where(html[data-theme="dark"]) .cfg-option__input:focus-visible + .cfg-option__box { box-shadow: 0 0 0 3px rgba(26, 115, 178, .2); }
+:where(html[data-theme="dark"]) .cfg-option__input:checked + .cfg-option__box { border-color: #1a73b2; background: #14304a; }
+:where(html[data-theme="dark"]) .cfg-option__mark { border: 2px solid #2a3448; background: #0f1623; color: transparent; }
+:where(html[data-theme="dark"]) .cfg-option__input:checked + .cfg-option__box .cfg-option__mark { background: #1a73b2; border-color: #1a73b2; color: #ffffff; }
+:where(html[data-theme="dark"]) .cfg-option__name { color: #f3f6fb; }
+:where(html[data-theme="dark"]) .cfg-option__pkg { color: #9fadc6; }
+:where(html[data-theme="dark"]) .cfg-option--locked .cfg-option__box { background: #151d2c; border-color: #2a3448; }
+:where(html[data-theme="dark"]) .cfg-option--locked .cfg-option__mark { background: #1a7f4e; border-color: #1a7f4e; color: #ffffff; }
+:where(html[data-theme="dark"]) .cfg-option--locked:hover .cfg-option__box { border-color: #2a3448; }
+:where(html[data-theme="dark"]) .cfg-status--valid { background: #12301f; border-color: #1f5a3d; color: #7fd6a8; }
+:where(html[data-theme="dark"]) .cfg-status--invalid { background: #3a1a1c; border-color: #6a2d30; color: #f5a3a3; }
+:where(html[data-theme="dark"]) .cfg-status--error { background: #2b2410; border-color: #5c4a16; color: #f0cf6a; }
+:where(html[data-theme="dark"]) .cfg-aside-block { background: #0f1623; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .cfg-aside-block__title { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .cfg-aside-block__title .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .cfg-aside-block__hint { color: #9fadc6; }
+:where(html[data-theme="dark"]) .cfg-aside-block--auto { background: #2b2410; border-color: #5c4a16; }
+:where(html[data-theme="dark"]) .cfg-aside-block--auto .cfg-aside-block__title .store-icon { color: #f0cf6a; }
+:where(html[data-theme="dark"]) .store-backlink { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-backlink:hover { color: #9cc6e6; text-decoration: none; }
+:where(html[data-theme="dark"]) .store-howto__step { background: #0f1623; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .store-howto__title .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-howto__text { color: #b4c0d6; }
+@media (max-width: 560px) {
+    :where(html[data-theme="dark"]) .store-table tbody tr { border-top: 1px solid #2a3448; }
+    :where(html[data-theme="dark"]) .store-table__default:has(.store-code)::before,
+    :where(html[data-theme="dark"]) .store-table__default:has(.store-muted)::before { color: #9fadc6; }
+}
+:where(html[data-theme="dark"]) .store-spl-row { background: #0f1623; border: 1px solid #2a3448; box-shadow: 0 6px 20px rgba(10, 15, 26, .04); }
+:where(html[data-theme="dark"]) .store-spl-row__title > .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-spl-row__name a:hover { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-spl-row__desc { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-fold__summary { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .store-fold__summary > .store-icon:first-child { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-fold__summary > .store-icon:last-child { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-fold__label--mandatory { color: #7fd6a8; }
+:where(html[data-theme="dark"]) .store-fold__label--alt { color: #f0cf6a; }
+:where(html[data-theme="dark"]) .store-fold__hint { color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-fold__count { background: #14304a; color: #9cc6e6; }
+:where(html[data-theme="dark"]) .store-rule { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .store-rule__verb { color: #9fadc6; }
+:where(html[data-theme="dark"]) .cfg-option--required .cfg-option__input:checked + .cfg-option__box { background: #2b2410; border-color: #e9d489; }
+:where(html[data-theme="dark"]) .store-account__who { border-bottom: 1px solid #2a3448; color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-account__out { border-top: 1px solid #2a3448; }
+@media (max-width: 1023.98px) {
+    :where(html[data-theme="dark"]) .store-account__who { color: #8b98b3; border: 0; }
+    :where(html[data-theme="dark"]) .store-account__out { border: 0; }
+}
+:where(html[data-theme="dark"]) .cms-public .form-page { background: #0f1623; border: 1px solid #2a3448; box-shadow: 0 12px 30px rgba(10, 15, 26, .06); }
+:where(html[data-theme="dark"]) .cms-public .form-page .form-control { background: #0f1623; border-color: #2a3448; }
+:where(html[data-theme="dark"]) .cms-public .form-page .form-error { color: #f5a3a3; }
+:where(html[data-theme="dark"]) .cms-public .form-page .mt-3 { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .cms-public .alert-danger { background: #3a1a1c; border-color: #6a2d30; border-left-color: #b3261e; color: #f5a3a3; }
+:where(html[data-theme="dark"]) .cms-public .alert-warning { background: #2b2410; border-color: #5c4a16; border-left-color: #b98a00; color: #f0cf6a; }
+:where(html[data-theme="dark"]) .cms-public .alert-success { background: #12301f; border-color: #1f5a3d; border-left-color: #1a7f4e; color: #7fd6a8; }
+:where(html[data-theme="dark"]) .store-chip-link--external { background: #151d2c; border-color: #2a3448; color: #9fadc6; }
+:where(html[data-theme="dark"]) .store-chip-link__ext,
+:where(html[data-theme="dark"]) .cfg-option__ext { color: #9fadc6; }
+:where(html[data-theme="dark"]) .cfg-option__ext { border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .splreg-stats li { color: #9cc6e6; background: #14304a; border: 1px solid #23476a; }
+:where(html[data-theme="dark"]) .splreg-callout { border: 1px solid #2a3448; background: #151d2c; color: #d5dded; }
+:where(html[data-theme="dark"]) .splreg-callout--info { background: #14304a; border-color: #23476a; color: #9cc6e6; }
+:where(html[data-theme="dark"]) .splreg-callout--info > .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .splreg-callout--warn { background: #2b2410; border-color: #5c4a16; color: #f0cf6a; }
+:where(html[data-theme="dark"]) .splreg-callout--warn > .store-icon { color: #f0cf6a; }
+:where(html[data-theme="dark"]) .splreg-branch,
+:where(html[data-theme="dark"]) .splreg-rules { background: #0f1623; border: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .splreg-branch__title { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .splreg-branch__title .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .splreg-branch--always .splreg-branch__title { color: #7fd6a8; }
+:where(html[data-theme="dark"]) .splreg-branch--always .splreg-branch__title .store-icon { color: #7fd6a8; }
+:where(html[data-theme="dark"]) .splreg-branch__hint { color: #9fadc6; }
+:where(html[data-theme="dark"]) .splreg-node { border-top: 1px solid #2a3448; }
+:where(html[data-theme="dark"]) .splreg-tree__list > .splreg-node:first-child { border-top: 0; }
+:where(html[data-theme="dark"]) .splreg-feature__name { color: #f3f6fb; }
+:where(html[data-theme="dark"]) a.splreg-feature__name { color: #9cc6e6; text-decoration: none; }
+:where(html[data-theme="dark"]) a.splreg-feature__name:hover { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .splreg-feature__desc { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .splreg-flag--forced { background: #12301f; color: #7fd6a8; }
+:where(html[data-theme="dark"]) .splreg-flag--external { background: #151d2c; color: #9fadc6; border: 1px dashed #c9d3e1; }
+:where(html[data-theme="dark"]) .splreg-group { border: 1px dashed #23476a; background: #151d2c; }
+:where(html[data-theme="dark"]) .splreg-group__name { color: #d5dded; }
+:where(html[data-theme="dark"]) .splreg-group__name .store-icon { color: #f0cf6a; }
+:where(html[data-theme="dark"]) .splreg-group__rule { color: #f0cf6a; }
+:where(html[data-theme="dark"]) .splreg-tree__list--group { border-left: 2px solid #23476a; }
+:where(html[data-theme="dark"]) .splreg-tree__list--group > .splreg-node { border-top-color: #e3edf7; }
+:where(html[data-theme="dark"]) .splreg-rules__list { color: #d5dded; }
+:where(html[data-theme="dark"]) .splreg-current { background: #14304a; color: #9cc6e6; }
+:where(html[data-theme="dark"]) .splreg-versions .splreg__tag { background: #151d2c; border-color: #2a3448; color: #b4c0d6; }
+:where(html[data-theme="dark"]) .splreg-versions .splreg__tag--ok { background: #12301f; border-color: #1f5a3d; color: #7fd6a8; }
+:where(html[data-theme="dark"]) .splreg-versions .splreg__tag--warn { background: #2b2410; border-color: #5c4a16; color: #f0cf6a; }
+:where(html[data-theme="dark"]) .splreg-versions .splreg__tag--bad { background: #3a1a1c; border-color: #6a2d30; color: #f5a3a3; }
+:where(html[data-theme="dark"]) .splreg-versions .splreg__download .store-icon { color: #9cc6e6; }
+:where(html[data-theme="dark"]) .cfg-option__desc { color: #b4c0d6; }
+:where(html[data-theme="dark"]) .cfg-option__link { color: #9fadc6; }
+:where(html[data-theme="dark"]) .cfg-option__link:hover,
+:where(html[data-theme="dark"]) .cfg-option__link:focus-visible { color: #9cc6e6; background: rgba(26, 115, 178, .1); text-decoration: none; }
+html[data-theme="dark"] .store-howto__title { color: #f3f6fb; }
+html[data-theme="dark"] .store-terminal :is(code, pre) { color: #d5dded; }
+html[data-theme="dark"] .store-badge--service { background: #2a2350; color: #cfc4fa; }
+html[data-theme="dark"] .store-chip-link:hover { background: #1d4467; color: #ffffff; }
+html[data-theme="dark"] .store-meta-row__value a.store-tag:hover { background: #4a3c12; color: #fbe3a0; }
+html[data-theme="dark"] .store-fold { border-top-color: #2a3448; }
+html[data-theme="dark"] .splreg-flag--external { border-color: #46536c; }
+html[data-theme="dark"] .splreg-tree__list--group > .splreg-node { border-top-color: #2a3448; }

@@ -146,4 +146,42 @@ def take_over_auth_header_entry():
         pass
 
 
+_THEME_ICONS = (
+    '<svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none'
+    '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linej'
+    'oin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 '
+    '0 21 12.79z"/></svg>'
+    '<svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none"'
+    ' stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejo'
+    'in="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v'
+    "2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.0"
+    '7l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
+)
+
+
+def theme_script():
+    """Set the light or dark theme in <head>, before the first paint.
+
+    The same file splent.io and docs.splent.io load: the choice is one for the
+    three sites.
+    """
+    try:
+        from flask import url_for
+
+        src = url_for("skin_store.assets", subfolder="js", filename="splent-theme.js")
+        return Markup('<script src="{}"></script>').format(src)
+    except Exception:
+        return ""
+
+
+def theme_toggle():
+    label = _("Toggle color theme")
+    return Markup(
+        '<button class="store-theme" type="button" data-theme-toggle '
+        'aria-label="{}" title="{}">{}</button>'
+    ).format(label, label, Markup(_THEME_ICONS))
+
+
+register_template_hook("layout.head", theme_script)
+register_template_hook("layout.nav.end", theme_toggle)
 register_template_hook("layout.nav.end", store_auth_link)
