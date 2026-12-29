@@ -24,6 +24,9 @@ exclude = ["*.tests", "*.tests.*"]
 [tool.splent]
 cli_version = "1.14.0"
 
+[tool.splent.test]
+features = ["public"]
+
 [tool.splent.contract]
 description = "splent.io storefront look for the marketplace (design tokens + skin.css)"
 archetype = "config"
