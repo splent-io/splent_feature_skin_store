@@ -505,6 +505,8 @@
 
 .store-section { margin: 0 0 3.5rem; }
 .store-section:last-child { margin-bottom: 0; }
+/* A link to a section leaves its title under the bar, not behind it. */
+.store-section[id] { scroll-margin-top: 84px; }
 .store-section__title {
     display: flex;
     align-items: center;
@@ -592,9 +594,6 @@
 /* The model a feature publishes, as a feature diagram: the feature on top, a
    line down from it, and each choice hanging from the line by its dot, filled
    when every product chooses it and hollow when it is optional. */
-/* A link to a section leaves its title under the bar, not behind it. */
-.store-section[id] { scroll-margin-top: 84px; }
-
 .store-model { margin-top: 1rem; padding: 1.35rem 1.5rem 1rem; border: 1px solid #e3e9f1; border-radius: 10px; background: #ffffff; }
 .store-model__root {
     display: inline-block;
